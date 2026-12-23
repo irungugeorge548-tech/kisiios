@@ -1,4 +1,4 @@
-import { conn, cors, session, enc, vaultOf, mask, normPhone, eatTs, base } from '../lib/db.js';
+﻿import { conn, cors, session, enc, vaultOf, mask, normPhone, eatTs, base } from '../lib/db.js';
 
 const MP = ['env','consumerKey','consumerSecret','shortcode','passkey','till'];
 const SM = ['username','apiKey','senderId'];
@@ -39,7 +39,7 @@ export default async function handler(req,res){
     if(b.action==='save'){
       const next = { mpesa:{ ...(cur.mpesa||{}), ...pick(b.mpesa||{}, MP) }, sms:{ ...(cur.sms||{}), ...pick(b.sms||{}, SM) }, updated:Date.now() };
       if(next.mpesa.till && !next.mpesa.shortcode) return res.status(400).json({error:'Enter the head-office shortcode that owns the Till (usually 174379-style paybill or your till number)'});
-      await c.execute('INSERT INTO vault(workspace,blob,updated) VALUES(?,?,?) ON DUPLICATE KEY UPDATE blob=VALUES(blob), updated=VALUES(updated)',
+      await c.execute('INSERT INTO vault(workspace,payload,updated) VALUES(?,?,?) ON DUPLICATE KEY UPDATE payload=VALUES(payload), updated=VALUES(updated)',
         [s.workspace, JSON.stringify(enc(next, pass)), Date.now()]);
       return res.status(200).json({ok:true});
     }
@@ -55,7 +55,7 @@ export default async function handler(req,res){
       const rec = j?.SMSMessageData?.Recipients?.[0];
       const ok = rec && (rec.statusCode===101||rec.statusCode===100||rec.status==='Success');
       await c.execute('INSERT INTO sms_log(workspace,recipient,message,status,cost,created) VALUES(?,?,?,?,?,?)',[s.workspace,to,'SETUP TEST',rec?.status||'error',rec?.cost||'',Date.now()]);
-      return ok ? res.status(200).json({ok:true, detail:`${rec.status} · ${rec.cost||''}`}) : res.status(502).json({error:rec?.status||j?.SMSMessageData?.Message||'Gateway rejected'});
+      return ok ? res.status(200).json({ok:true, detail:`${rec.status} Â· ${rec.cost||''}`}) : res.status(502).json({error:rec?.status||j?.SMSMessageData?.Message||'Gateway rejected'});
     }
     if(b.action==='test-mpesa'){
       const m = cur.mpesa||{};
@@ -72,7 +72,7 @@ export default async function handler(req,res){
       if(j.ResponseCode!=='0') return res.status(502).json({error:j.ResponseDescription||j.errorMessage||'STK rejected'});
       await c.execute(`INSERT INTO mpesa_requests(checkout_id,merchant_id,workspace,job_id,phone,amount,status,created) VALUES(?,?,?,?,?,?, 'pending', ?)`,
         [j.CheckoutRequestID, j.MerchantRequestID, s.workspace, 'SETUP', phone, amount, Date.now()]);
-      return res.status(200).json({ok:true, checkout:j.CheckoutRequestID, detail:'Prompt sent — enter M-Pesa PIN on the test phone'});
+      return res.status(200).json({ok:true, checkout:j.CheckoutRequestID, detail:'Prompt sent â€” enter M-Pesa PIN on the test phone'});
     }
     return res.status(400).json({error:'Unknown action'});
   }catch(e){ return res.status(500).json({error:'server error', detail:String(e.message||e)}); }
