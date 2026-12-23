@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: shinecity-os
+    runtime: static
+    buildCommand: echo "static PWA"
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /book
+        destination: /book.html
+    headers:
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache, no-store, must-revalidate
