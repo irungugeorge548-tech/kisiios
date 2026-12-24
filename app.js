@@ -941,7 +941,7 @@ async function doLogin(){
    if(j.role==='owner'){S.sync.id=ws;const local=S.users.find(u=>u.id===userId);if(local)local.pinHash=pinH(pin);save();}
    else{STAFF=j.data;store.set('sc.staff',JSON.stringify(STAFF));}
    enter();return;
-  }catch(e){if(/wrong pin|inactive/i.test(e.message)){toast(e.message,'err');return;}}
+  }catch(e){const lu=S.users.find(x=>x.id===userId&&x.active);if(!(lu&&lu.role==='owner'&&lu.pinHash===pinH(pin))){toast(e.message,'err');return;}toast('Cloud login mismatch - using local sign-in','err');}
  }
  const u=S.users.find(x=>x.id===userId&&x.active);
  if(!u||u.pinHash!==pinH(pin)){toast('Wrong PIN','err');return;}
@@ -1211,3 +1211,4 @@ window.addEventListener('error',ev=>bootError(ev.message||'script error'));
  }catch(err){bootError(err.message||String(err));showGateSafe();}
 })();
 function showGateSafe(){try{$('#gate').classList.remove('hidden');$('#shell').classList.add('hidden');}catch(e){}}
+
