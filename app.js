@@ -107,7 +107,7 @@ function migrate(){
  S.jobs.forEach(j=>{j.checks??={};j.consent??=false;j.pendingDone??=false;});
  S.templates??={confirm:'Hello {name}! Your {service} with {biz} is confirmed for {date} at {time}{address}. Total {total}, deposit {deposit}. Asante! {phone}',
   balance:'Hello {name}, balance for {service} is {balance}. M-Pesa to {phone}. Asante sana!',
-  review:'Hi {name}! Thank you for choosing {biz}. Kindly reply with a short review — and refer a friend. TikTok {tiktok}',inprogress:'Hi {name}, {biz} is on the way to {address} now. ETA {time}. See you soon!',ready:'Hi {name}, your {service} at {address} is done and ready. Total {total}. Thank you!',paid:'Hi {name}, payment of {total} received. Thank you for choosing {biz}!'};
+  review:'Hi {name}! Thank you for choosing {biz}. Kindly reply with a short review — and refer a friend. TikTok {tiktok}'};
 }
 function save(){if(isStaff())return;S.meta.updatedAt=Date.now();store.set(LS,JSON.stringify(S));scheduleSync();}
 function load(){try{const r=store.get(LS);if(r){S=JSON.parse(r);migrate();return true;}}catch(e){}return false;}
@@ -491,13 +491,13 @@ function vSettings(){const s=S.sync,pb=S.publicBooking,link=bookingLink();
    <div class="qrbox" id="qrBox"></div>
    <button class="btn small ghost" data-action="download-qr" style="margin-top:8px">${icon('download',13)} Download QR</button></div></div>
  <div class="two"><div class="card"><h3>${icon('cloud',16)} Cloud sync & team login</h3>
-  <p class="muted small">Your data saves automatically to the cloud. Your phone, laptop and team all stay in sync.</p>
+  <p class="muted small">Required for staff logins, online requests and credentials. Connect this device to your secure cloud workspace so your team, requests and bookings stay in sync.</p>
   <div class="grid"><label>API URL<input id="sy-url" placeholder="https://your-app.vercel.app/api/sync" value="${esc(s.url)}"></label>
    <label>Workspace ID<input id="sy-id" value="${esc(s.id)}"></label><label>Workspace passphrase<input id="sy-pass" type="password" value="${esc(s.pass)}"></label></div>
   <div class="toolbar"><label class="inline"><input type="checkbox" id="sy-on" ${s.enabled?'checked':''} style="width:auto"> Enable</label>
    <button class="btn primary small" data-action="save-sync">Save</button><button class="btn small" data-action="sync-now">${icon('upload',13)} Push</button>
    <button class="btn small" data-action="sync-pull">${icon('download',13)} Pull</button></div>
-  <p class="muted small">This is your secret key — it protects your M-Pesa and SMS details. Keep it safe.</p></div>
+  <p class="muted small">Changing the passphrase means re-saving credentials once (they are encrypted with it).</p></div>
   <div class="card"><h3>${icon('moon',16)} Appearance & security</h3>
    <div class="toolbar"><button class="btn" data-action="theme">${S.theme==='dark'?icon('sun',15)+' Light':icon('moon',15)+' Night'}</button>
    ${[['cobalt','#2743f0'],['teal','#0d9488'],['violet','#7c3aed']].map(([a,c])=>`<button class="btn small ${S.accent===a?'primary':''}" data-action="accent" data-accent="${a}"><span style="width:12px;height:12px;border-radius:4px;background:${c};display:inline-block"></span>${a}</button>`).join('')}</div>
@@ -511,7 +511,7 @@ function vSettings(){const s=S.sync,pb=S.publicBooking,link=bookingLink();
   <p class="muted small">Tokens: {name} {service} {date} {time} {address} {total} {deposit} {balance} {biz} {phone} {tiktok}</p>
   <label>Confirmation<textarea id="t-confirm" rows="2">${esc(S.templates.confirm)}</textarea></label><br>
   <label>Balance reminder<textarea id="t-balance" rows="2">${esc(S.templates.balance)}</textarea></label><br>
-  <label>Review request<textarea id="t-review" rows="2">${esc(S.templates.review)}</textarea><label>In-progress message<textarea id="t-inprogress" rows="2"></textarea></label><label>Ready message<textarea id="t-ready" rows="2"></textarea></label><label>Paid message<textarea id="t-paid" rows="2"></textarea></label></label><br>
+  <label>Review request<textarea id="t-review" rows="2">${esc(S.templates.review)}</textarea><label>In-progress message<textarea id="t-inprogress" rows="2"></textarea></label><label>Ready message<textarea id="t-ready" rows="2"></textarea></label><label>Paid message<textarea id="t-paid" rows="2"></textarea></label><label>In-progress message<textarea id="t-inprogress" rows="2"></textarea></label><label>Ready message<textarea id="t-ready" rows="2"></textarea></label><label>Paid message<textarea id="t-paid" rows="2"></textarea></label></label><br>
   <button class="btn primary" data-action="save-tpl">Save templates</button></div>`;}
 function openDrawer(id){drawerId=id;renderDrawer();$('#drawerWrap').classList.remove('hidden');document.body.style.overflow='hidden';}
 function closeDrawer(){drawerId=null;$('#drawerWrap').classList.add('hidden');document.body.style.overflow='';}
@@ -1212,28 +1212,3 @@ window.addEventListener('error',ev=>bootError(ev.message||'script error'));
  }catch(err){bootError(err.message||String(err));showGateSafe();}
 })();
 function showGateSafe(){try{$('#gate').classList.remove('hidden');$('#shell').classList.add('hidden');}catch(e){}}
-
-
-/* ONE-PASTE SETUP: auto-fill cloud, hide jargon, keep only Access key */
-(function(){
-  function tidy(){
-    try{
-      if(typeof S!=='undefined'&&S&&S.sync){
-        if(typeof apiBase==='function')S.sync.url=apiBase()+'/api/sync';
-        if(typeof SES!=='undefined'&&SES&&SES.ws)S.sync.id=SES.ws;
-        S.sync.enabled=true;
-        try{store.set(LS,JSON.stringify(S));}catch(e){}
-        if(S.sync.pass&&typeof pullSync==='function')pullSync(false);
-      }
-    }catch(e){}
-    // hide the technical bits, keep only the passphrase box
-    ['#sy-url','#sy-id','[data-action=sync-now]','[data-action=sync-pull]','#sy-on'].forEach(function(sel){
-      document.querySelectorAll(sel).forEach(function(el){var p=el.closest('label')||el; p.style.display='none';});
-    });
-    var pass=document.getElementById('sy-pass');
-    if(pass){var lab=pass.closest('label'); if(lab){var t=lab.querySelector('*'); lab.innerHTML='<span style="font-weight:600">Access key (George sends you this once)</span>'; lab.appendChild(pass);}}
-  }
-  tidy(); setInterval(tidy,3000);
-  window.addEventListener('focus',tidy);
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)tidy();});
-})();
