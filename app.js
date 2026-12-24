@@ -1,4 +1,4 @@
-/* ShineCity OS v3.1 — storage-safe, no modules, boot-error surfacing */
+﻿/* ShineCity OS v3.1 â€” storage-safe, no modules, boot-error surfacing */
 'use strict';
 const P=window.PRICING;
 const {CONDITIONS,METHODS,computeLine,priceQuote,quoteToItems,r2,cash,DEFAULT_RATES,DEFAULT_ADDONS,DEFAULT_ZONES,DEFAULT_POLICIES,DEFAULT_CHECKLISTS}=P;
@@ -99,7 +99,7 @@ function migrate(){
  S.rates??=JSON.parse(JSON.stringify(DEFAULT_RATES));S.addons??=JSON.parse(JSON.stringify(DEFAULT_ADDONS));
  S.zones??=JSON.parse(JSON.stringify(DEFAULT_ZONES));S.policies={...DEFAULT_POLICIES,...(S.policies||{})};
  S.checklists??=JSON.parse(JSON.stringify(DEFAULT_CHECKLISTS));S.audit??=[];S.counters??={year:new Date().getFullYear(),q:0,r:0};
- S.publicBooking={enabled:true,headline:'Book a clean in 60 seconds',hours:'Mon–Sat, 8am–6pm',minNoticeDays:1,...(S.publicBooking||{})};
+ S.publicBooking={enabled:true,headline:'Book a clean in 60 seconds',hours:'Monâ€“Sat, 8amâ€“6pm',minNoticeDays:1,...(S.publicBooking||{})};
  S.users??=[{id:'u_owner',name:'Moraa Onsongo',role:'owner',pinHash:pinH('1234'),active:true,phone:'0793 854 597'},
   {id:'u_sup',name:'Wycliffe Nyakundi',role:'supervisor',pinHash:pinH('2222'),active:true,phone:'0700 111 222'},
   {id:'u_clean',name:'Nyaboke Areri',role:'staff',pinHash:pinH('3333'),active:true,phone:'0700 333 444'}];
@@ -107,7 +107,7 @@ function migrate(){
  S.jobs.forEach(j=>{j.checks??={};j.consent??=false;j.pendingDone??=false;});
  S.templates??={confirm:'Hello {name}! Your {service} with {biz} is confirmed for {date} at {time}{address}. Total {total}, deposit {deposit}. Asante! {phone}',
   balance:'Hello {name}, balance for {service} is {balance}. M-Pesa to {phone}. Asante sana!',
-  review:'Hi {name}! Thank you for choosing {biz}. Kindly reply with a short review — and refer a friend. TikTok {tiktok}'};
+  review:'Hi {name}! Thank you for choosing {biz}. Kindly reply with a short review â€” and refer a friend. TikTok {tiktok}'};
 }
 function save(){if(isStaff())return;S.meta.updatedAt=Date.now();store.set(LS,JSON.stringify(S));scheduleSync();}
 function load(){try{const r=store.get(LS);if(r){S=JSON.parse(r);migrate();return true;}}catch(e){}return false;}
@@ -135,25 +135,25 @@ function seed(){
   [-2,1,'Commercial & Office Cleaning',7000],[-2,7,'Deep & General Cleaning',6000],[-1,0,'Upholstery & Sofa Cleaning',3800],[-1,5,'Commercial & Office Cleaning',9000],
   [-1,3,'Post-Construction Cleaning',12000]].forEach(([mo,ci,svc,price],i)=>{const d=mOff(mo)+'-'+String(4+(i*3)%22).padStart(2,'0');
    const j=mk(ci,svc,d,'10:00','Done',[{desc:svc,qty:1,price}]);jobs.push(j);pay(j,price,'M-Pesa',('SLK'+uid().toUpperCase()).slice(0,10),d);});
- const j1=mk(0,'Upholstery & Sofa Cleaning',t,'09:00','Done',[{desc:'Sofa — per seat',qty:1,price:3000},{desc:'Dining / accent chair',qty:2,price:250}],'Nyanchwa, Kisii',['u_clean'],'Fabric protectant applied.');
+ const j1=mk(0,'Upholstery & Sofa Cleaning',t,'09:00','Done',[{desc:'Sofa â€” per seat',qty:1,price:3000},{desc:'Dining / accent chair',qty:2,price:250}],'Nyanchwa, Kisii',['u_clean'],'Fabric protectant applied.');
  j1.consent=true;j1.checks={'Upholstery & Sofa Cleaning':[true,true,true,true,true,true,true]};
- const j2=mk(3,'Carpet Cleaning',t,'11:30','In Progress',[{desc:'Fitted carpet — per sq ft (12×15ft)',qty:1,price:7200},{desc:'Transport — Nyanchwa',qty:1,price:200}],'Nyanchwa Guest House',['u_sup','u_clean'],'');
+ const j2=mk(3,'Carpet Cleaning',t,'11:30','In Progress',[{desc:'Fitted carpet â€” per sq ft (12Ã—15ft)',qty:1,price:7200},{desc:'Transport â€” Nyanchwa',qty:1,price:200}],'Nyanchwa Guest House',['u_sup','u_clean'],'');
  j2.checks={'Carpet Cleaning':[true,true,true,false,false,false,false]};
- const j3=mk(1,'Commercial & Office Cleaning',t,'15:00','Booked',[{desc:'Office visit — flat',qty:1,price:7000}],'Kisii CBD',['u_sup'],'Carry glass kit.');
- const j4=mk(2,'Fumigation (Cockroaches, Bedbugs, Insects)',dISO(1),'14:00','Booked',[{desc:'Fumigation — per room',qty:1,price:2500}],'Daraja Mbili',['u_fum'],'Bedbugs — advise 14-day follow-up.');
- const j5=mk(4,'Post-Construction Cleaning',dISO(2),'08:30','Booked',[{desc:'Builders clean — per sq ft',qty:1,price:12000}],'Suneka Road',['u_sup','u_fum'],'Keys with foreman.');
+ const j3=mk(1,'Commercial & Office Cleaning',t,'15:00','Booked',[{desc:'Office visit â€” flat',qty:1,price:7000}],'Kisii CBD',['u_sup'],'Carry glass kit.');
+ const j4=mk(2,'Fumigation (Cockroaches, Bedbugs, Insects)',dISO(1),'14:00','Booked',[{desc:'Fumigation â€” per room',qty:1,price:2500}],'Daraja Mbili',['u_fum'],'Bedbugs â€” advise 14-day follow-up.');
+ const j5=mk(4,'Post-Construction Cleaning',dISO(2),'08:30','Booked',[{desc:'Builders clean â€” per sq ft',qty:1,price:12000}],'Suneka Road',['u_sup','u_fum'],'Keys with foreman.');
  const j6=mk(6,'Deep & General Cleaning',dISO(-8),'10:00','Done',[{desc:'Full house deep clean',qty:1,price:5000}],'Nyamira',['u_clean'],'Balance after payday.');
- const j7=mk(7,'Upholstery & Sofa Cleaning',dISO(3),'10:00','Quote',[{desc:'Hall chairs × 40',qty:1,price:10000}],'Suneka',[],'Quote sent, awaiting deposit.');
+ const j7=mk(7,'Upholstery & Sofa Cleaning',dISO(3),'10:00','Quote',[{desc:'Hall chairs Ã— 40',qty:1,price:10000}],'Suneka',[],'Quote sent, awaiting deposit.');
  [j1,j2,j3,j4,j5,j6,j7].forEach((j,i)=>{j.order=i;jobs.push(j);});
  pay(j1,3500,'M-Pesa','SLK4H2X9QD',t);pay(j2,3000,'M-Pesa','SLK7T1M4ZA',t);pay(j6,2000,'Cash','',dISO(-8));
  S={biz:{name:'Kisii ShineCity Cleaners',phone:'0793 854 597',till:'',currency:'KES',tagline:'Professional Cleaning Solutions',tiktok:'@kisii.shinecity.cleaners'},
   theme:'light',accent:'cobalt',
   templates:{confirm:'Hello {name}! Your {service} with {biz} is confirmed for {date} at {time}{address}. Total {total}, deposit {deposit}. Asante! {phone}',
    balance:'Hello {name}, gentle reminder from {biz}: balance for {service} is {balance}. Kindly send via M-Pesa to {phone}. Asante sana!',
-   review:'Hi {name}! Thank you for choosing {biz}. We hope your space is sparkling! Kindly reply with a short review — and refer a friend. TikTok {tiktok}'},
+   review:'Hi {name}! Thank you for choosing {biz}. We hope your space is sparkling! Kindly reply with a short review â€” and refer a friend. TikTok {tiktok}'},
   clients,staff,jobs,payments,
   expenses:[{id:uid(),date:t,category:'Transport',amount:400,note:'Boda to Nyanchwa'},{id:uid(),date:dISO(-2),category:'Supplies',amount:1850,note:'Carpet shampoo 5L'},
-   {id:uid(),date:dISO(-5),category:'Wages',amount:3500,note:'Casual — site clean'},{id:uid(),date:mOff(-1)+'-18',category:'Supplies',amount:2400,note:'Insecticide'},
+   {id:uid(),date:dISO(-5),category:'Wages',amount:3500,note:'Casual â€” site clean'},{id:uid(),date:mOff(-1)+'-18',category:'Supplies',amount:2400,note:'Insecticide'},
    {id:uid(),date:mOff(-1)+'-06',category:'Marketing',amount:500,note:'TikTok boost'},{id:uid(),date:mOff(-2)+'-14',category:'Equipment',amount:4800,note:'Extractor hose'}],
   stock:[{id:uid(),name:'Multi-purpose detergent',unit:'L',qty:2,min:5},{id:uid(),name:'Carpet shampoo',unit:'L',qty:9,min:4},
    {id:uid(),name:'Insecticide concentrate',unit:'L',qty:6,min:3},{id:uid(),name:'Microfibre cloths',unit:'pcs',qty:24,min:12},{id:uid(),name:'Nitrile gloves',unit:'pairs',qty:8,min:10}],
@@ -165,7 +165,7 @@ function seed(){
   integrations:{sms:true,mpesa:true,autoSms:false},mpesa:[],mpesaApplied:[],leads:[],
   rates:JSON.parse(JSON.stringify(DEFAULT_RATES)),addons:JSON.parse(JSON.stringify(DEFAULT_ADDONS)),zones:JSON.parse(JSON.stringify(DEFAULT_ZONES)),
   policies:{...DEFAULT_POLICIES},checklists:JSON.parse(JSON.stringify(DEFAULT_CHECKLISTS)),audit:[],counters:{year:new Date().getFullYear(),q:0,r:0},
-  publicBooking:{enabled:true,headline:'Book a clean in 60 seconds',hours:'Mon–Sat, 8am–6pm',minNoticeDays:1},
+  publicBooking:{enabled:true,headline:'Book a clean in 60 seconds',hours:'Monâ€“Sat, 8amâ€“6pm',minNoticeDays:1},
   users:[{id:'u_owner',name:'Moraa Onsongo',role:'owner',pinHash:pinH('1234'),active:true,phone:'0793 854 597'},
    {id:'u_sup',name:'Wycliffe Nyakundi',role:'supervisor',pinHash:pinH('2222'),active:true,phone:'0700 111 222'},
    {id:'u_clean',name:'Nyaboke Areri',role:'staff',pinHash:pinH('3333'),active:true,phone:'0700 333 444'},
@@ -186,11 +186,11 @@ function followup(id){const j=S.jobs.find(x=>x.id===id);if(!j)return;
 function alerts(){const a=[];
  if(!isStaff()){S.stock.filter(i=>i.qty<=i.min).forEach(i=>a.push({ic:'droplet',txt:`${i.name} low: ${i.qty} ${i.unit}`,sub:'Tap to restock',go:'stock'}));
   unpaidJobs().filter(j=>j.date<dISO(-6)).forEach(j=>a.push({ic:'banknote',txt:`${client(j.clientId)?.name||'Client'} owes ${money(balOf(j))}`,sub:j.service,job:j.id}));
-  (S.leads||[]).filter(l=>l.status==='new').forEach(l=>a.push({ic:'inbox',txt:`New online request — ${l.name}`,sub:`${money(l.estimate)} · ${l.date||'no date'}`,go:'leads'}));
+  (S.leads||[]).filter(l=>l.status==='new').forEach(l=>a.push({ic:'inbox',txt:`New online request â€” ${l.name}`,sub:`${money(l.estimate)} Â· ${l.date||'no date'}`,go:'leads'}));
   S.contracts.filter(c=>c.active&&c.next<=dISO(1)).forEach(c=>a.push({ic:'repeat',txt:`Contract due: ${client(c.clientId)?.name||''}`,sub:c.next,go:'contracts'}));
-  S.jobs.filter(j=>j.pendingDone).forEach(j=>a.push({ic:'check-circle',txt:`Approve completion — ${client(j.clientId)?.name||''}`,sub:j.service,job:j.id}));
+  S.jobs.filter(j=>j.pendingDone).forEach(j=>a.push({ic:'check-circle',txt:`Approve completion â€” ${client(j.clientId)?.name||''}`,sub:j.service,job:j.id}));
   S.jobs.filter(j=>isFum(j)&&j.status==='Done'&&!S.jobs.some(f=>f.notes?.includes('Follow-up of '+j.id))).forEach(j=>{const d=new Date(j.date+'T12:00');d.setDate(d.getDate()+14);
-   if(d.toLocaleDateString('sv-SE')<=dISO(3))a.push({ic:'bug',txt:`Fumigation follow-up due — ${client(j.clientId)?.name||''}`,sub:'2nd visit ~14 days later',job:j.id,follow:true});});}
+   if(d.toLocaleDateString('sv-SE')<=dISO(3))a.push({ic:'bug',txt:`Fumigation follow-up due â€” ${client(j.clientId)?.name||''}`,sub:'2nd visit ~14 days later',job:j.id,follow:true});});}
  jobsAll().filter(j=>j.pendingDone).forEach(j=>{if(isStaff())a.push({ic:'clock',txt:'Waiting for owner approval',sub:j.service,job:j.id});});
  return a;}
 function toast(msg,kind,action){const box=$('#toasts'),el=document.createElement('div');el.className='toast '+(kind||'');
@@ -203,7 +203,7 @@ const NAV=[['today','sun','Today'],['jobs','calendar','Bookings'],['leads','inbo
 const navFor=()=>isStaff()?NAV.filter(n=>['today','jobs'].includes(n[0])):isSup()?NAV.filter(n=>!['money','rates','settings'].includes(n[0])):NAV;
 function render(){
  const biz=isStaff()?STAFF.biz:S.biz;
- $('#sideBiz').textContent=biz.name;document.title='ShineCity OS — '+biz.name;
+ $('#sideBiz').textContent=biz.name;document.title='ShineCity OS â€” '+biz.name;
  const nav=navFor();
  $('#sideNav').innerHTML=nav.map(([k,ic,label])=>`<button data-nav="${k}" class="${view===k?'active':''}"><span>${icon(ic,18)}</span>${label}${k==='jobs'?`<em>${activeJobs().filter(j=>j.date===dISO()&&j.status!=='Done').length||''}</em>`:''}${k==='leads'?`<em>${(S?.leads||[]).filter(l=>l.status==='new').length||''}</em>`:''}${k==='stock'&&!isStaff()?`<em>${S.stock.filter(i=>i.qty<=i.min).length||''}</em>`:''}</button>`).join('');
  const tabs=nav.slice(0,4);
@@ -228,7 +228,7 @@ function jobRow(j,o={}){const c=client(j.clientId),bal=canMoney()?balOf(j):0,tot
  return`<div class="jrow ${o.drag?'drag-row':''}" ${o.drag?'draggable="true"':''} data-id="${j.id}" data-action="open-job">
   ${o.check?`<input type="checkbox" class="row-check" data-id="${j.id}" ${sel.has(j.id)?'checked':''} data-stop="1">`:'<span></span>'}
   ${o.drag?`<span class="grip">${icon('grip',16)}</span>`:`<span class="when">${esc(j.time||'')}</span>`}
-  <div><span class="who2">${esc(c?.name||'(client)')}</span> <span class="svc">· ${esc(j.service)}</span>
+  <div><span class="who2">${esc(c?.name||'(client)')}</span> <span class="svc">Â· ${esc(j.service)}</span>
    <div class="meta">${chip(j.status)}${j.pendingDone?'<span class="chip st-InProgress">awaiting approval</span>':''}${j.address?`<span class="tag">${icon('pin',12)} ${esc(j.address)}</span>`:''}
    ${steps?`<span class="tag">${icon('list',12)} ${done}/${steps.length}</span>`:''}
    ${o.drag?`<span class="move-btns"><button data-action="move" data-dir="-1" data-id="${j.id}" data-stop="1">${icon('chev-up',11)}</button><button data-action="move" data-dir="1" data-id="${j.id}" data-stop="1">${icon('chev-down',11)}</button></span>`:''}</div></div>
@@ -242,8 +242,8 @@ function vToday(){
  let stats='';
  if(!isStaff()){const m=mKey(),rev=S.payments.filter(p=>mKey(p.date)===m).reduce((s,p)=>s+ +p.amount,0),exp=S.expenses.filter(e=>mKey(e.date)===m).reduce((s,e)=>s+ +e.amount,0),owed=unpaidJobs().reduce((s,j)=>s+balOf(j),0);
   stats=`<div class="cards"><div class="stat"><span>Today's jobs</span><b data-count="${today.length}">0</b><small>${done} completed</small></div>
-  <div class="stat green"><span>Revenue · ${mName(m)}</span><b data-count="${rev}" data-pre="${S.biz.currency} ">0</b><small>this month</small></div>
-  <div class="stat ${rev-exp>=0?'green':'red'}"><span>Profit · ${mName(m)}</span><b data-count="${rev-exp}" data-pre="${S.biz.currency} ">0</b><small>after ${money(exp)} costs</small></div>
+  <div class="stat green"><span>Revenue Â· ${mName(m)}</span><b data-count="${rev}" data-pre="${S.biz.currency} ">0</b><small>this month</small></div>
+  <div class="stat ${rev-exp>=0?'green':'red'}"><span>Profit Â· ${mName(m)}</span><b data-count="${rev-exp}" data-pre="${S.biz.currency} ">0</b><small>after ${money(exp)} costs</small></div>
   <div class="stat ${owed>0?'amber':''}"><span>Owed to you</span><b data-count="${owed}" data-pre="${S.biz.currency} ">0</b><small>${unpaidJobs().length} balances</small></div></div>`;}
  const low=isStaff()?[]:S.stock.filter(i=>i.qty<=i.min);
  const upcoming=activeJobs().filter(j=>j.date>t&&j.date<=dISO(7)&&j.status!=='Done').sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
@@ -252,7 +252,7 @@ function vToday(){
  const newLeads=(S?.leads||[]).filter(l=>l.status==='new');
  return`<section class="hero"><div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="grow"><h1>${greet}, <em>${esc((SES?.name||'ShineCity').split(' ')[0])}</em> <span style="color:var(--acid)">${icon('spark',24)}</span></h1>
-   <p>${new Date().toLocaleDateString('en-KE',{weekday:'long',day:'numeric',month:'long'})} · ${today.length} job${today.length===1?'':'s'} on your sheet${isStaff()?' · assigned to you':''}</p>
+   <p>${new Date().toLocaleDateString('en-KE',{weekday:'long',day:'numeric',month:'long'})} Â· ${today.length} job${today.length===1?'':'s'} on your sheet${isStaff()?' Â· assigned to you':''}</p>
    <div class="toolbar" style="margin-top:14px">${canEdit()?`<button class="btn primary" data-action="new-job">${icon('plus',15)} New booking</button>`:''}
     <button class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" data-action="print-day">${icon('printer',15)} Day sheet</button>
     ${isStaff()?`<button class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" data-action="staff-refresh">${icon('refresh',15)} Refresh</button>`:''}
@@ -261,12 +261,12 @@ function vToday(){
    <div class="ring-txt"><div><b>${pct}%</b><br><small>day done</small></div></div></div></section>
  ${stats}
  ${newLeads.length?`<div class="card good"><div class="card-head"><h3>${icon('inbox',16)} ${newLeads.length} new online request${newLeads.length===1?'':'s'}</h3><button class="btn small primary" data-nav="leads">Review & accept</button></div>
-  ${newLeads.slice(0,3).map(l=>`<div class="kv"><span>${esc(l.name)} · ${esc(l.zoneName||l.address||'')}</span><b>${money(l.estimate)}</b></div>`).join('')}</div>`:''}
+  ${newLeads.slice(0,3).map(l=>`<div class="kv"><span>${esc(l.name)} Â· ${esc(l.zoneName||l.address||'')}</span><b>${money(l.estimate)}</b></div>`).join('')}</div>`:''}
  ${low.length?`<div class="card warn"><div class="card-head"><h3>${icon('alert',16)} Restock before the next job</h3><button class="btn small" data-nav="stock">Open stock</button></div>
-  ${low.map(i=>`<span class="chip st-Cancelled" style="margin:0 6px 6px 0">${esc(i.name)} · ${i.qty} ${esc(i.unit)}</span>`).join('')}</div>`:''}
+  ${low.map(i=>`<span class="chip st-Cancelled" style="margin:0 6px 6px 0">${esc(i.name)} Â· ${i.qty} ${esc(i.unit)}</span>`).join('')}</div>`:''}
  <div class="card"><div class="card-head"><h3>${icon('activity',16)} Today's run sheet</h3><span class="muted small">Drag ${icon('grip',12)} to plan the route</span></div>
   <div class="list" id="todayList">${today.length?today.map(j=>jobRow(j,{drag:canEdit()})).join(''):empty('droplet','No jobs today.',canEdit()?'<button class="btn primary" data-action="new-job">'+icon('plus',15)+' Book a job</button>':'')}</div></div>
- <div class="two">${!isStaff()?`<div class="card"><div class="card-head"><h3>${icon('trend',16)} Cash pulse · 14 days</h3><button class="btn small ghost" data-nav="money">Money ${icon('chev-right',13)}</button></div>
+ <div class="two">${!isStaff()?`<div class="card"><div class="card-head"><h3>${icon('trend',16)} Cash pulse Â· 14 days</h3><button class="btn small ghost" data-nav="money">Money ${icon('chev-right',13)}</button></div>
   <svg class="spark" viewBox="0 0 100 56" preserveAspectRatio="none"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--brand)"/><stop offset="1" stop-color="var(--clean)"/></linearGradient></defs>
   <polyline points="${pts}" fill="none" stroke="url(#sg)" stroke-width="2.5" stroke-linecap="round"/><polygon points="0,56 ${pts} 100,56" fill="var(--brand)" opacity=".08"/></svg>
   <div style="display:flex;justify-content:space-between"><small class="muted">${days[0].d}</small><small class="muted">today</small></div></div>`:''}
@@ -276,7 +276,7 @@ function vToday(){
     ${canMoney()?`<button class="btn small wa" data-action="wa-job" data-tpl="confirm" data-id="${j.id}" data-stop="1">${icon('whatsapp',14)}</button>`:''}</div>`).join(''):empty('sun','Nothing scheduled ahead.')}</div></div>
  ${unpaidJobs().length?`<div class="card"><div class="card-head"><h3>${icon('banknote',16)} Collect these balances</h3></div>
   ${unpaidJobs().sort((a,b)=>balOf(b)-balOf(a)).slice(0,6).map(j=>`<div class="jrow" style="grid-template-columns:1fr auto" data-action="open-job" data-id="${j.id}">
-   <div><span class="who2">${esc(client(j.clientId)?.name||'')}</span> <span class="svc">· ${esc(j.service)}</span><div class="meta"><b class="red">${money(balOf(j))}</b></div></div>
+   <div><span class="who2">${esc(client(j.clientId)?.name||'')}</span> <span class="svc">Â· ${esc(j.service)}</span><div class="meta"><b class="red">${money(balOf(j))}</b></div></div>
    <button class="btn small wa" data-action="wa-job" data-tpl="balance" data-id="${j.id}" data-stop="1">${icon('whatsapp',14)} Ask</button></div>`).join('')}</div>`:''}`;
 }
 function filteredJobs(){let rows=[...jobsAll()];
@@ -292,12 +292,12 @@ function vJobs(){const rows=filteredJobs();
  ${!isStaff()?`<div class="viewchips">${S.views.map(v=>`<span class="viewchip ${JSON.stringify(v.f)===JSON.stringify(F)?'active':''}" data-action="apply-view" data-id="${v.id}">${icon('bookmark',12)} ${esc(v.name)}<button data-action="del-view" data-id="${v.id}" data-stop="1">${icon('x',11)}</button></span>`).join('')}
   <button class="viewchip" data-action="save-view">${icon('plus',12)} Save view</button>
   ${(F.q||F.status||F.service||F.only)?`<button class="viewchip" data-action="clear-filters">${icon('x',12)} Clear</button>`:''}</div>`:''}
- <div class="toolbar"><input class="grow" data-input="f-q" placeholder="Search client, service, address…" value="${esc(F.q)}">
+ <div class="toolbar"><input class="grow" data-input="f-q" placeholder="Search client, service, addressâ€¦" value="${esc(F.q)}">
   <select data-change="f-status"><option value="">All statuses</option>${STATUSES.map(s=>`<option ${F.status===s?'selected':''}>${s}</option>`).join('')}</select>
   <select data-change="f-service"><option value="">All services</option>${SERVICES.map(s=>`<option ${F.service===s?'selected':''}>${esc(s)}</option>`).join('')}</select>
   <select data-change="f-sort"><option value="date-desc">Newest</option><option value="date-asc" ${F.sort==='date-asc'?'selected':''}>Oldest</option>
    ${canMoney()?`<option value="price-desc" ${F.sort==='price-desc'?'selected':''}>Highest price</option><option value="balance-desc" ${F.sort==='balance-desc'?'selected':''}>Biggest balance</option>`:''}
-   <option value="client" ${F.sort==='client'?'selected':''}>Client A–Z</option></select></div>
+   <option value="client" ${F.sort==='client'?'selected':''}>Client Aâ€“Z</option></select></div>
  ${sel.size?`<div class="bulkbar"><b>${sel.size} selected</b><button class="btn small" data-action="bulk-done">${icon('check',13)} Done</button>
   <button class="btn small" data-action="bulk-cancel">${icon('x',13)} Cancel</button>${isOwner()?`<button class="btn small" data-action="bulk-delete">${icon('trash',13)} Delete</button>`:''}
   <button class="btn small" data-action="bulk-clear">${icon('x',13)}</button></div>`:''}
@@ -314,16 +314,16 @@ function vLeads(){const rows=S.leads||[];
   <b style="font-family:var(--disp);font-size:1.2rem">${money(l.estimate)}</b></div>
   <div class="kv"><span>${icon('phone',13)} ${esc(l.phone)}</span><span>${icon('pin',13)} ${esc(l.zoneName||'')} ${esc(l.address||'')}</span></div>
   <div class="kv"><span>${icon('calendar',13)} ${esc(l.date||'flexible')} ${esc(l.time||'')}</span><span>${l.consent?'Photo consent given':'No photo consent'}</span></div>
-  ${(l.lines||[]).map(x=>`<div class="kv"><span>${esc(x.desc)} · ${x.qty} ${esc(x.unit)}</span><b>${money(x.total)}</b></div>`).join('')}
+  ${(l.lines||[]).map(x=>`<div class="kv"><span>${esc(x.desc)} Â· ${x.qty} ${esc(x.unit)}</span><b>${money(x.total)}</b></div>`).join('')}
   ${l.notes?`<p class="muted small">${esc(l.notes)}</p>`:''}
-  <div class="toolbar"><button class="btn small primary" data-action="lead-accept" data-id="${l.id}">${icon('check',13)} Accept → booking</button>
+  <div class="toolbar"><button class="btn small primary" data-action="lead-accept" data-id="${l.id}">${icon('check',13)} Accept â†’ booking</button>
    <button class="btn small wa" data-action="lead-wa" data-id="${l.id}">${icon('whatsapp',13)} WhatsApp</button>
    <button class="btn small danger" data-action="lead-decline" data-id="${l.id}">${icon('x',13)} Decline</button></div></div>`).join(''):empty('inbox','No online requests yet. Share your booking link on TikTok and WhatsApp.')}`;}
 function vClients(){const q=($('#c-q')?.value||'').toLowerCase(),type=$('#c-type')?.value||'';
  const rows=S.clients.filter(c=>(!q||c.name.toLowerCase().includes(q)||c.phone.includes(q)||c.location.toLowerCase().includes(q))&&(!type||c.type===type));
  const ltv=c=>S.payments.filter(p=>S.jobs.find(j=>j.id===p.jobId)?.clientId===c.id).reduce((s,p)=>s+ +p.amount,0);
  return`<div class="card-head"><h2>${icon('contact',20)} Clients</h2><button class="btn primary" data-action="new-client">${icon('plus',15)} New client</button></div>
- <div class="toolbar"><input class="grow" data-input="c-q" id="c-q" placeholder="Search name, phone, estate…" value="${esc(q)}">
+ <div class="toolbar"><input class="grow" data-input="c-q" id="c-q" placeholder="Search name, phone, estateâ€¦" value="${esc(q)}">
   <select data-change="c-type" id="c-type"><option value="">All types</option>${['Home','Office','Hospital','Construction','Institution'].map(t=>`<option ${type===t?'selected':''}>${t}</option>`).join('')}</select>
   <button class="btn ghost" data-action="export-clients">${icon('download',14)} CSV</button></div>
  <div class="gridcards">${rows.map((c,i)=>`<div class="pcard" style="animation-delay:${i*.03}s">
@@ -355,14 +355,14 @@ function vMoney(){const m=$('#m-month')?.value||mKey();
   <div class="stat"><span>Expenses</span><b data-count="${exp}" data-pre="${S.biz.currency} ">0</b></div>
   <div class="stat ${rev-exp>=0?'green':'red'}"><span>Profit</span><b data-count="${rev-exp}" data-pre="${S.biz.currency} ">0</b></div>
   <div class="stat amber"><span>Outstanding</span><b data-count="${owed.reduce((s,j)=>s+balOf(j),0)}" data-pre="${S.biz.currency} ">0</b></div></div>
- <div class="chart-grid"><div class="card"><h3>${icon('chart',16)} Revenue · 6 months</h3><svg viewBox="0 0 400 184" style="width:100%;height:auto">${bars}<line x1="10" y1="160" x2="392" y2="160" stroke="var(--line)" stroke-width="2"/></svg></div>
-  <div class="card"><h3>${icon('droplet',16)} Service mix · ${mName(m)}</h3>${ent.length?`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+ <div class="chart-grid"><div class="card"><h3>${icon('chart',16)} Revenue Â· 6 months</h3><svg viewBox="0 0 400 184" style="width:100%;height:auto">${bars}<line x1="10" y1="160" x2="392" y2="160" stroke="var(--line)" stroke-width="2"/></svg></div>
+  <div class="card"><h3>${icon('droplet',16)} Service mix Â· ${mName(m)}</h3>${ent.length?`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
    <svg width="140" height="140" viewBox="0 0 140 140">${donut}<text x="70" y="66" text-anchor="middle" font-size="11" fill="var(--muted)">total</text><text x="70" y="84" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">${(tot/1000).toFixed(1)}k</text></svg>
    <div class="legend" style="flex:1;min-width:150px">${ent.map(([k,v],i)=>`<div class="li"><span class="dot" style="background:${HUES[i]}"></span>${esc(k.split('(')[0].trim())}<b>${money(v)}</b></div>`).join('')}</div></div>`:empty('droplet','No payments this month.')}</div></div>
  <div class="two"><div class="card"><h3>${icon('file',16)} Payments ledger</h3><div class="tablewrap"><table>
   <tr><th>Date</th><th>Client</th><th>Method</th><th>Code</th><th class="num">Amount</th><th></th></tr>
-  ${pays.map(p=>{const j=S.jobs.find(x=>x.id===p.jobId);return`<tr><td>${esc(p.date)}</td><td>${esc(client(j?.clientId)?.name||'—')}<br><small class="muted">${esc(j?.service||'')}</small></td>
-   <td><span class="tag" ${p.method==='M-Pesa'?'style="color:var(--mpesa);border-color:var(--mpesa)"':''}>${esc(p.method)}</span></td><td><span class="code">${esc(p.code||'—')}</span></td>
+  ${pays.map(p=>{const j=S.jobs.find(x=>x.id===p.jobId);return`<tr><td>${esc(p.date)}</td><td>${esc(client(j?.clientId)?.name||'â€”')}<br><small class="muted">${esc(j?.service||'')}</small></td>
+   <td><span class="tag" ${p.method==='M-Pesa'?'style="color:var(--mpesa);border-color:var(--mpesa)"':''}>${esc(p.method)}</span></td><td><span class="code">${esc(p.code||'â€”')}</span></td>
    <td class="num"><b>${money(p.amount)}</b></td><td><button class="btn tiny danger" data-action="del-payment" data-id="${p.id}">${icon('x',12)}</button></td></tr>`;}).join('')||'<tr><td colspan="6" class="muted">None this month.</td></tr>'}
   </table></div></div>
   <div class="card"><h3>${icon('trend',16)} Expenses</h3><div class="grid" style="grid-template-columns:1fr 1fr">
@@ -373,23 +373,23 @@ function vMoney(){const m=$('#m-month')?.value||mKey();
    <div class="tablewrap" style="margin-top:12px"><table><tr><th>Date</th><th>Category</th><th>Note</th><th class="num">Amount</th><th></th></tr>
    ${exps.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.category)}</td><td>${esc(e.note)}</td><td class="num">${money(e.amount)}</td>
     <td><button class="btn tiny danger" data-action="del-expense" data-id="${e.id}">${icon('x',12)}</button></td></tr>`).join('')||'<tr><td colspan="5" class="muted">None.</td></tr>'}</table></div></div></div>
- ${owed.length?`<div class="card"><h3>${icon('send',16)} Outstanding — one tap to chase</h3>${owed.map(j=>`<div class="jrow" style="grid-template-columns:1fr auto" data-action="open-job" data-id="${j.id}">
-  <div><span class="who2">${esc(client(j.clientId)?.name||'')}</span> <span class="svc">· ${esc(j.service)}</span></div>
+ ${owed.length?`<div class="card"><h3>${icon('send',16)} Outstanding â€” one tap to chase</h3>${owed.map(j=>`<div class="jrow" style="grid-template-columns:1fr auto" data-action="open-job" data-id="${j.id}">
+  <div><span class="who2">${esc(client(j.clientId)?.name||'')}</span> <span class="svc">Â· ${esc(j.service)}</span></div>
   <div style="display:flex;gap:8px;align-items:center"><b class="red">${money(balOf(j))}</b><button class="btn small wa" data-action="wa-job" data-tpl="balance" data-id="${j.id}" data-stop="1">${icon('whatsapp',14)}</button></div></div>`).join('')}</div>`:''}
  ${isOwner()?`<div class="card"><div class="card-head"><h3>${icon('shield',16)} Activity log</h3><button class="btn small ghost" data-action="export-audit">${icon('download',13)} CSV</button></div>
   <div class="tablewrap"><table><tr><th>When</th><th>Who</th><th>Action</th><th>Detail</th></tr>
   ${S.audit.slice(0,40).map(a=>`<tr><td>${esc(a.at.replace('T',' ').slice(0,16))}</td><td>${esc(a.who)}</td><td>${esc(a.act)}</td><td>${esc(a.detail||a.target)}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">No activity yet.</td></tr>'}</table></div></div>`:''}`;}
 function vRates(){
- return`<div class="card-head"><h2>${icon('ruler',20)} Rate card — auto pricing</h2><div class="toolbar" style="margin:0">
+ return`<div class="card-head"><h2>${icon('ruler',20)} Rate card â€” auto pricing</h2><div class="toolbar" style="margin:0">
   <button class="btn ghost" data-action="new-addon">${icon('plus',14)} Add-on</button><button class="btn ghost" data-action="new-zone">${icon('pin',14)} Zone fee</button>
   <button class="btn primary" data-action="new-rate">${icon('plus',15)} New rate</button></div></div>
  <div class="card good"><h3>${icon('zap',16)} How the calculator works</h3>
-  <p class="muted small">Type a measurement — the price builds itself: area × rate × soil condition + add-ons, then the service minimum, then transport and surcharges. Staff cannot change rates.</p>
+  <p class="muted small">Type a measurement â€” the price builds itself: area Ã— rate Ã— soil condition + add-ons, then the service minimum, then transport and surcharges. Staff cannot change rates.</p>
   <div class="toolbar"><button class="btn primary small" data-action="new-job">${icon('plus',13)} Try it on a booking</button>
    <button class="btn small" data-action="print-rates">${icon('printer',13)} Print price list</button></div></div>
  <div class="card"><div class="tablewrap"><table><tr><th>Item</th><th>Service</th><th>Method</th><th class="num">Rate</th><th class="num">Minimum</th><th>Public</th><th></th></tr>
   ${S.rates.map(r=>`<tr><td><b>${esc(r.label)}</b></td><td>${esc(r.service.split('(')[0])}</td><td><span class="tag">${esc(METHODS[r.method]||r.method)}</span></td>
-   <td class="num">${money(r.rate)}${r.method==='area'?`/${r.unit==='m'?'m²':'ft²'}`:''}</td><td class="num">${r.min?money(r.min):'—'}</td>
+   <td class="num">${money(r.rate)}${r.method==='area'?`/${r.unit==='m'?'mÂ²':'ftÂ²'}`:''}</td><td class="num">${r.min?money(r.min):'â€”'}</td>
    <td><button class="btn tiny ${r.public!==false?'primary':''}" data-action="toggle-rate-public" data-id="${r.id}">${r.public!==false?'Shown':'Hidden'}</button></td>
    <td class="right"><button class="btn tiny" data-action="edit-rate" data-id="${r.id}">${icon('edit',12)}</button>
     <button class="btn tiny danger" data-action="del-rate" data-id="${r.id}">${icon('trash',12)}</button></td></tr>`).join('')}</table></div></div>
@@ -436,7 +436,7 @@ function vTeam(){
   ${[['See all jobs','Yes','Yes','Assigned only'],['Update status / photos / checklist','Yes','Yes','Yes'],['See prices & balances','Yes','Yes','No'],
    ['Record payments & STK','Yes','Manual only','No'],['Edit rate card & policies','Yes','No','No'],['Reports, expenses, settings','Yes','No','No'],['Approve completion','Yes','No','No']]
    .map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</table></div>
-  <p class="muted small">Staff sign in with their own PIN and only ever receive their own jobs from the server — never your money data.</p></div>`:''}`;}
+  <p class="muted small">Staff sign in with their own PIN and only ever receive their own jobs from the server â€” never your money data.</p></div>`:''}`;}
 function vStock(){const rows=isStaff()?STAFF.stock:S.stock;
  return`<div class="card-head"><h2>${icon('box',20)} Stock & supplies</h2>${isOwner()?`<button class="btn primary" data-action="new-item">${icon('plus',15)} Add item</button>`:''}</div>
  <div class="card">${rows.map(i=>{const low=i.qty<=i.min,pct=Math.min(100,i.qty/Math.max(1,i.min*3)*100);
@@ -446,13 +446,13 @@ function vStock(){const rows=isStaff()?STAFF.stock:S.stock;
    <div style="display:flex;gap:6px">${isOwner()?`<button class="btn tiny" data-action="edit-item" data-id="${i.id}">${icon('edit',12)}</button><button class="btn tiny danger" data-action="del-item" data-id="${i.id}">${icon('trash',12)}</button>`:''}</div></div>`;}).join('')||empty('box','No items yet.')}</div>`;}
 function vSettings(){const s=S.sync,pb=S.publicBooking,link=bookingLink();
  return`<h2>${icon('sliders',20)} Settings</h2>
- <div class="card good"><div class="card-head"><h3>${icon('key',16)} Payments & SMS setup — paste her credentials here</h3><span class="tag" id="setupState">Loading…</span></div>
-  <p class="muted small">Everything is stored <b>encrypted on your server</b> and only unlocked with your workspace passphrase. Fields show masked values after saving — paste a new value to replace it, leave blank to keep it.</p>
+ <div class="card good"><div class="card-head"><h3>${icon('key',16)} Payments & SMS setup â€” paste her credentials here</h3><span class="tag" id="setupState">Loadingâ€¦</span></div>
+  <p class="muted small">Everything is stored <b>encrypted on your server</b> and only unlocked with your workspace passphrase. Fields show masked values after saving â€” paste a new value to replace it, leave blank to keep it.</p>
   <div class="steps">
-   <div class="step"><div><b>M-Pesa Till or Paybill.</b> She must have a Lipa na M-Pesa Till (Buy Goods) or Paybill — a personal number cannot receive STK. Till is free from Safaricom.</div></div>
-   <div class="step"><div><b>Daraja app.</b> developer.safaricom.co.ke → create app → copy <b>Consumer Key</b> and <b>Consumer Secret</b>. Sandbox works instantly; for real money press <b>Go Live</b> with her Till/Paybill and Safaricom sends the <b>Passkey</b>.</div></div>
+   <div class="step"><div><b>M-Pesa Till or Paybill.</b> She must have a Lipa na M-Pesa Till (Buy Goods) or Paybill â€” a personal number cannot receive STK. Till is free from Safaricom.</div></div>
+   <div class="step"><div><b>Daraja app.</b> developer.safaricom.co.ke â†’ create app â†’ copy <b>Consumer Key</b> and <b>Consumer Secret</b>. Sandbox works instantly; for real money press <b>Go Live</b> with her Till/Paybill and Safaricom sends the <b>Passkey</b>.</div></div>
    <div class="step"><div><b>Paste below.</b> Shortcode = the Paybill, or the head-office number for a Till. If she uses a Till, put the Till number in the Till field too.</div></div>
-   <div class="step"><div><b>Africa's Talking.</b> africastalking.com → Settings → API key. Username <span class="code">sandbox</span> for free tests. SMS ≈ KES 0.80 each. Sender ID optional.</div></div>
+   <div class="step"><div><b>Africa's Talking.</b> africastalking.com â†’ Settings â†’ API key. Username <span class="code">sandbox</span> for free tests. SMS â‰ˆ KES 0.80 each. Sender ID optional.</div></div>
   </div>
   <h4>M-Pesa (Daraja)</h4>
   <div class="grid"><label>Environment<select id="v-env"><option value="sandbox">Sandbox (test money)</option><option value="production">Production (real money)</option></select></label>
@@ -466,7 +466,7 @@ function vSettings(){const s=S.sync,pb=S.publicBooking,link=bookingLink();
    <label>API key<input id="v-atk" type="password" placeholder="paste"></label>
    <label>Sender ID (optional)<input id="v-ats" placeholder="SHINECITY"></label></div>
   <div class="toolbar"><button class="btn primary" data-action="save-vault">${icon('shield',14)} Save credentials</button>
-   <input id="v-testphone" placeholder="Test phone 07XX…" style="width:auto">
+   <input id="v-testphone" placeholder="Test phone 07XXâ€¦" style="width:auto">
    <button class="btn small" data-action="test-mpesa">${icon('smartphone',13)} Test KES 1 STK</button>
    <button class="btn small" data-action="test-sms">${icon('message',13)} Test SMS</button></div>
   <div class="checks"><label class="check"><input type="checkbox" id="i-mpesa" ${S.integrations.mpesa?'checked':''}> Use M-Pesa prompts</label>
@@ -531,22 +531,22 @@ function renderDrawer(){
    <button class="btn small danger" data-action="reject-done" data-id="${j.id}">${icon('x',13)} Send back</button></div>`:''}</div>`:''}
  <div class="card" style="margin:0 0 12px"><div style="display:flex;gap:11px;align-items:center">
   <span class="avatar" style="background:${hueFor(c?.name||'?')}">${initials(c?.name)}</span>
-  <div><b>${esc(c?.name||'')}</b><br><small class="muted">${icon('phone',12)} ${esc(c?.phone||'')} · ${icon('pin',12)} ${esc(j.address||c?.location||'')}</small></div>
+  <div><b>${esc(c?.name||'')}</b><br><small class="muted">${icon('phone',12)} ${esc(c?.phone||'')} Â· ${icon('pin',12)} ${esc(j.address||c?.location||'')}</small></div>
   ${canMoney()?`<a class="btn tiny" style="margin-left:auto" href="tel:${esc((c?.phone||'').replace(/\s/g,''))}">${icon('phone',13)}</a>
   <button class="btn tiny wa" data-action="wa-job" data-tpl="chat" data-id="${j.id}">${icon('whatsapp',13)}</button>`:''}</div>
-  <div class="kv" style="margin-top:10px"><span>${icon('calendar',13)} ${esc(j.date)} · ${esc(j.time||'')}</span>
+  <div class="kv" style="margin-top:10px"><span>${icon('calendar',13)} ${esc(j.date)} Â· ${esc(j.time||'')}</span>
    <span>${icon('hardhat',13)} ${(j.staffIds||[]).map(id=>esc((staffMode?STAFF.staff:S.staff).find(s=>s.id===id)?.name.split(' ')[0]||'')).join(', ')||'Unassigned'}</span></div>
   ${j.notes?`<p class="muted small" style="margin:8px 0 0">${icon('file',12)} ${esc(j.notes)}</p>`:''}</div>
  <div class="stepper-status">${STATUSES.filter(s=>staffMode?s!=='Quote':true).map(s=>`<button class="${j.status===s?'on':''} s-${s.replace(/\s/g,'')}" data-action="set-status" data-status="${s}" data-id="${j.id}">${s}</button>`).join('')}</div>
  ${canMoney()?`<div class="card" style="margin:12px 0"><h4>Price breakdown</h4>
-  ${(j.items||[]).map(l=>`<div class="kv"><span>${esc(l.desc)}${l.qty!==1?` × ${l.qty}`:''}</span><b>${money(l.qty*l.price)}</b></div>`).join('')}
-  ${j.pricing?`<div class="calc">${j.pricing.items.map(x=>`<div class="brk"><span>${esc(x.desc)} — ${x.qty} ${esc(x.unit)} @ ${money(x.unitPrice)}${x.mult!==1?` × ${x.mult}`:''}${x.minApplied?' (minimum applied)':''}</span><b>${money(x.total)}</b></div>`).join('')}
+  ${(j.items||[]).map(l=>`<div class="kv"><span>${esc(l.desc)}${l.qty!==1?` Ã— ${l.qty}`:''}</span><b>${money(l.qty*l.price)}</b></div>`).join('')}
+  ${j.pricing?`<div class="calc">${j.pricing.items.map(x=>`<div class="brk"><span>${esc(x.desc)} â€” ${x.qty} ${esc(x.unit)} @ ${money(x.unitPrice)}${x.mult!==1?` Ã— ${x.mult}`:''}${x.minApplied?' (minimum applied)':''}</span><b>${money(x.total)}</b></div>`).join('')}
    ${j.pricing.zoneFee?`<div class="brk"><span>Transport</span><b>${money(j.pricing.zoneFee)}</b></div>`:''}
-   ${j.pricing.discount?`<div class="brk"><span>Discount</span><b>−${money(j.pricing.discount)}</b></div>`:''}</div>`:''}
+   ${j.pricing.discount?`<div class="brk"><span>Discount</span><b>âˆ’${money(j.pricing.discount)}</b></div>`:''}</div>`:''}
   <div class="money-strip"><div><span>Total</span><b>${money(tot)}</b></div><div><span>Paid</span><b class="green">${money(paid)}</b></div><div><span>Balance</span><b class="${bal>0.5?'red':'green'}">${money(bal)}</b></div></div>
   ${pend.map(m=>`<div class="toolbar" style="margin:6px 0"><span class="chip st-InProgress">${icon('smartphone',12)} STK pending ${money(m.amount)}</span>
    <button class="btn tiny" data-action="stk-check" data-checkout="${m.checkout}">${icon('refresh',12)} Check</button></div>`).join('')}
-  <h4>Payments</h4>${pays.map(p=>`<div class="kv" style="padding:5px 0;align-items:center"><span>${esc(p.date)} · <span class="tag">${esc(p.method)}</span> <span class="code">${esc(p.code||'')}</span></span>
+  <h4>Payments</h4>${pays.map(p=>`<div class="kv" style="padding:5px 0;align-items:center"><span>${esc(p.date)} Â· <span class="tag">${esc(p.method)}</span> <span class="code">${esc(p.code||'')}</span></span>
    <span><b>${money(p.amount)}</b> <button class="btn tiny danger" data-action="del-payment" data-id="${p.id}">${icon('x',11)}</button></span></div>`).join('')||'<p class="muted small">No payments yet.</p>'}
   <div class="payform"><input type="number" id="pay-amt" min="0" placeholder="Amount" value="${bal>0?bal:''}">
    <select id="pay-method"><option>M-Pesa</option><option>Cash</option><option>Bank</option></select>
@@ -577,7 +577,7 @@ function renderDrawer(){
 }
 function openModal(h){$('#modalCard').innerHTML=h;$('#modal').classList.remove('hidden');hydrate();}
 function closeModal(){$('#modal').classList.add('hidden');}
-const clientOpts=id=>'<option value="">— choose client —</option>'+S.clients.map(c=>`<option value="${c.id}" ${c.id===id?'selected':''}>${esc(c.name)} (${esc(c.phone)})</option>`).join('');
+const clientOpts=id=>'<option value="">â€” choose client â€”</option>'+S.clients.map(c=>`<option value="${c.id}" ${c.id===id?'selected':''}>${esc(c.name)} (${esc(c.phone)})</option>`).join('');
 function jobModal(id){
  const j=id?S.jobs.find(x=>x.id===id):null;
  calcLines=j?.pricing?.inputs?JSON.parse(JSON.stringify(j.pricing.inputs)):[];
@@ -589,7 +589,7 @@ function jobModal(id){
    <label>Time<input type="time" id="j-time" value="${j?.time||'10:00'}"></label>
    <label>Address / estate<input id="j-address" value="${esc(j?.address||'')}" placeholder="Defaults to client location"></label>
    <label>Status<select id="j-status">${STATUSES.map(s=>`<option ${(j?.status||'Booked')===s?'selected':''}>${s}</option>`).join('')}</select></label>
-   <label>Transport zone<select id="j-zone"><option value="">No transport fee</option>${S.zones.map(z=>`<option value="${z.id}" ${calcOpts.zoneId===z.id?'selected':''}>${esc(z.name)} — ${money(z.fee)}</option>`).join('')}</select></label></div>
+   <label>Transport zone<select id="j-zone"><option value="">No transport fee</option>${S.zones.map(z=>`<option value="${z.id}" ${calcOpts.zoneId===z.id?'selected':''}>${esc(z.name)} â€” ${money(z.fee)}</option>`).join('')}</select></label></div>
   <div class="card good" style="margin:10px 0"><div class="card-head"><h4 style="margin:0">${icon('ruler',14)} Smart price calculator</h4>
    <select id="calc-rate" style="width:auto">${S.rates.filter(r=>r.active).map(r=>`<option value="${r.id}">${esc(r.label)}</option>`).join('')}</select></div>
    <div id="calcInputs"></div>
@@ -618,7 +618,7 @@ function currentCalcInput(){
 function renderCalcInputs(){
  const r=S.rates.find(x=>x.id===$('#calc-rate').value);if(!r){$('#calcInputs').innerHTML='';return;}
  let f='';
- if(r.method==='area')f=`<div class="grid tight"><label>Input<select id="c-mode"><option value="lw">Length × width</option><option value="manual">Known area</option></select></label>
+ if(r.method==='area')f=`<div class="grid tight"><label>Input<select id="c-mode"><option value="lw">Length Ã— width</option><option value="manual">Known area</option></select></label>
   <label>Unit<select id="c-unit"><option value="ft" ${r.unit==='ft'?'selected':''}>feet</option><option value="m" ${r.unit==='m'?'selected':''}>metres</option></select></label>
   <label>Length<input type="number" id="c-l" min="0" step="0.1" value="6"></label><label>Width<input type="number" id="c-w" min="0" step="0.1" value="9"></label>
   <label>Known area<input type="number" id="c-area" min="0" step="0.1" value="0"></label><label>Pieces<input type="number" id="c-pieces" min="1" value="1"></label></div>`;
@@ -626,9 +626,9 @@ function renderCalcInputs(){
  else if(r.method==='room')f=`<div class="grid tight"><label>Rooms<input type="number" id="c-rooms" min="1" value="2"></label></div>`;
  else if(r.method==='hour')f=`<div class="grid tight"><label>Hours<input type="number" id="c-hours" min="0.5" step="0.5" value="2"></label></div>`;
  else f=`<p class="muted small">Flat rate ${money(r.rate)} per job.</p>`;
- $('#calcInputs').innerHTML=f+`<div class="grid tight"><label>Soil condition<select id="c-cond">${Object.entries(CONDITIONS).map(([k,v])=>`<option value="${k}" ${k==='standard'?'selected':''}>${v.label} ×${v.mult}</option>`).join('')}</select></label></div>
+ $('#calcInputs').innerHTML=f+`<div class="grid tight"><label>Soil condition<select id="c-cond">${Object.entries(CONDITIONS).map(([k,v])=>`<option value="${k}" ${k==='standard'?'selected':''}>${v.label} Ã—${v.mult}</option>`).join('')}</select></label></div>
   <div class="checks">${S.addons.map(a=>`<label class="check"><input type="checkbox" class="c-addon" value="${a.id}"> ${esc(a.label)}</label>`).join('')}</div>
-  <p class="muted small">Rate ${money(r.rate)}${r.method==='area'?` per ${r.unit==='m'?'m²':'sq ft'}`:''}${r.min?` · minimum ${money(r.min)}`:''}</p>`;
+  <p class="muted small">Rate ${money(r.rate)}${r.method==='area'?` per ${r.unit==='m'?'mÂ²':'sq ft'}`:''}${r.min?` Â· minimum ${money(r.min)}`:''}</p>`;
 }
 function calcQuote(){
  const lines=calcLines.map(i=>computeLine(i,S.rates,S.addons));
@@ -640,14 +640,14 @@ function calcQuote(){
 function renderCalc(){
  $('#calcList').innerHTML=calcLines.map((i,ix)=>{const l=computeLine(i,S.rates,S.addons);if(!l)return'';
   return`<div class="calc-item"><div class="ci-head"><span>${esc(l.desc)}</span><span>${money(l.total)} <button class="btn tiny danger" data-action="calc-del" data-i="${ix}">${icon('x',11)}</button></span></div>
-   <div class="muted small">${l.qty} ${esc(l.unit)} × ${money(l.unitPrice)} · ${esc(l.condition)} ×${l.mult}${l.minApplied?` · minimum ${money(l.min)} applied`:''}${l.extras.length?' · '+l.extras.map(e=>esc(e.desc)+' '+money(e.amount)).join(', '):''}</div></div>`;}).join('');
+   <div class="muted small">${l.qty} ${esc(l.unit)} Ã— ${money(l.unitPrice)} Â· ${esc(l.condition)} Ã—${l.mult}${l.minApplied?` Â· minimum ${money(l.min)} applied`:''}${l.extras.length?' Â· '+l.extras.map(e=>esc(e.desc)+' '+money(e.amount)).join(', '):''}</div></div>`;}).join('');
  const q=calcQuote(),manual=formLines.reduce((s,l)=>s+(+l.qty||0)*(+l.price||0),0);
  $('#calcOut').innerHTML=calcLines.length||manual?`<div class="calc">
   <div class="brk"><span>Measured items</span><b>${money(q.goods)}</b></div>
   ${q.zoneFee?`<div class="brk"><span>Transport</span><b>${money(q.zoneFee)}</b></div>`:''}
   ${q.urgent?`<div class="brk"><span>Urgent</span><b>${money(q.urgent)}</b></div>`:''}
   ${q.weekend?`<div class="brk"><span>Weekend</span><b>${money(q.weekend)}</b></div>`:''}
-  ${q.discount?`<div class="brk"><span>Discount</span><b>−${money(q.discount)}</b></div>`:''}
+  ${q.discount?`<div class="brk"><span>Discount</span><b>âˆ’${money(q.discount)}</b></div>`:''}
   ${q.vat?`<div class="brk"><span>VAT</span><b>${money(q.vat)}</b></div>`:''}
   ${manual?`<div class="brk"><span>Manual lines</span><b>${money(manual)}</b></div>`:''}
   <div class="big">${money(q.total+manual)}</div>
@@ -665,16 +665,16 @@ function saveJob(){
  const id=$('#j-id').value,cid=$('#j-client').value;
  if(!cid){toast('Choose a client','err');return;}
  const q=calcQuote(),manual=formLines.filter(l=>l.desc.trim());
- const items=[...quoteToItems(q,$('#j-zone').selectedOptions[0]?.text.split('—')[0].trim()),...manual.map(l=>({desc:l.desc,qty:+l.qty||1,price:+l.price||0}))];
+ const items=[...quoteToItems(q,$('#j-zone').selectedOptions[0]?.text.split('â€”')[0].trim()),...manual.map(l=>({desc:l.desc,qty:+l.qty||1,price:+l.price||0}))];
  if(!items.length){toast('Add a measured item or a manual line','err');return;}
  const service=S.rates.find(r=>r.id===calcLines[0]?.rateId)?.service||S.jobs.find(j=>j.id===id)?.service||SERVICES[0];
  const body={clientId:cid,service,date:$('#j-date').value,time:$('#j-time').value,address:$('#j-address').value.trim()||client(cid)?.location||'',
   status:$('#j-status').value,items,staffIds:$$('.j-staff:checked').map(c=>c.value),notes:$('#j-notes').value,
-  pricing:{inputs:JSON.parse(JSON.stringify(calcLines)),...q,zoneId:$('#j-zone').value,zoneName:$('#j-zone').selectedOptions[0]?.text.split('—')[0].trim(),urgent:$('#calc-urgent').checked,weekend:$('#calc-weekend').checked,discountPct:+$('#calc-disc').value||0}};
+  pricing:{inputs:JSON.parse(JSON.stringify(calcLines)),...q,zoneId:$('#j-zone').value,zoneName:$('#j-zone').selectedOptions[0]?.text.split('â€”')[0].trim(),urgent:$('#calc-urgent').checked,weekend:$('#calc-weekend').checked,discountPct:+$('#calc-disc').value||0}};
  let j;
  if(id){j=S.jobs.find(x=>x.id===id);Object.assign(j,body);audit('booking edited',id,money(jobTotal(j)));}
  else{j={id:uid(),order:S.jobs.length,createdAt:dISO(),checks:{},consent:false,pendingDone:false,...body};S.jobs.push(j);audit('booking created',j.id,money(jobTotal(j)));}
- save();closeModal();render();toast(id?'Booking updated':'Booking created — '+money(jobTotal(j)),'ok');
+ save();closeModal();render();toast(id?'Booking updated':'Booking created â€” '+money(jobTotal(j)),'ok');
  if(!id&&S.integrations.autoSms&&S.integrations.sms)sendSms(client(cid)?.phone,fillTpl(S.templates.confirm,j)).then(()=>toast('Confirmation SMS sent','ok')).catch(()=>{});
 }
 function clientModal(id){const c=id?client(id):null;
@@ -687,11 +687,11 @@ function clientModal(id){const c=id?client(id):null;
   <div class="toolbar end"><button class="btn ghost" data-action="close-modal">Cancel</button><button class="btn primary" data-action="save-client">Save</button></div>`);}
 function rateModal(id){const r=id?S.rates.find(x=>x.id===id):null;
  openModal(`<h3>${r?'Edit rate':'New rate'}</h3><input type="hidden" id="r-id" value="${r?.id||''}">
-  <div class="grid"><label>Label<input id="r-label" value="${esc(r?.label||'')}" placeholder="Mat — per sq ft"></label>
+  <div class="grid"><label>Label<input id="r-label" value="${esc(r?.label||'')}" placeholder="Mat â€” per sq ft"></label>
    <label>Service<select id="r-service">${SERVICES.map(s=>`<option ${r?.service===s?'selected':''}>${esc(s)}</option>`).join('')}</select></label>
    <label>Method<select id="r-method">${Object.entries(METHODS).map(([k,v])=>`<option value="${k}" ${r?.method===k?'selected':''}>${v}</option>`).join('')}</select></label>
    <label>Rate<input type="number" id="r-rate" min="0" value="${r?.rate??40}"></label>
-   <label>Unit<select id="r-unit"><option value="ft" ${r?.unit==='ft'?'selected':''}>sq ft</option><option value="m" ${r?.unit==='m'?'selected':''}>m²</option>
+   <label>Unit<select id="r-unit"><option value="ft" ${r?.unit==='ft'?'selected':''}>sq ft</option><option value="m" ${r?.unit==='m'?'selected':''}>mÂ²</option>
     <option value="seat" ${r?.unit==='seat'?'selected':''}>seat</option><option value="room" ${r?.unit==='room'?'selected':''}>room</option>
     <option value="mattress" ${r?.unit==='mattress'?'selected':''}>mattress</option><option value="chair" ${r?.unit==='chair'?'selected':''}>chair</option>
     <option value="hr" ${r?.unit==='hr'?'selected':''}>hour</option><option value="job" ${r?.unit==='job'?'selected':''}>job</option></select></label>
@@ -699,11 +699,11 @@ function rateModal(id){const r=id?S.rates.find(x=>x.id===id):null;
   <div class="checks"><label class="check"><input type="checkbox" id="r-public" ${r?.public!==false?'checked':''}> Show on public booking page</label></div>
   <div class="toolbar end"><button class="btn ghost" data-action="close-modal">Cancel</button><button class="btn primary" data-action="save-rate">Save rate</button></div>`);}
 function accessModal(staffId){const s=S.staff.find(x=>x.id===staffId),u=S.users.find(x=>x.id===staffId);
- openModal(`<h3>${icon('key',16)} Access — ${esc(s?.name||'')}</h3>
+ openModal(`<h3>${icon('key',16)} Access â€” ${esc(s?.name||'')}</h3>
   <p class="muted small">Staff sign in with Workspace ID + their name + this PIN. They only receive their own jobs.</p>
   <div class="grid"><label>Role<select id="a-role"><option value="staff" ${u?.role==='staff'?'selected':''}>Cleaner / Fumigator</option>
    <option value="supervisor" ${u?.role==='supervisor'?'selected':''}>Supervisor</option><option value="owner" ${u?.role==='owner'?'selected':''}>Owner</option></select></label>
-   <label>PIN (4–8 digits)<input id="a-pin" type="password" inputmode="numeric" placeholder="${u?'leave blank to keep':'set PIN'}"></label></div>
+   <label>PIN (4â€“8 digits)<input id="a-pin" type="password" inputmode="numeric" placeholder="${u?'leave blank to keep':'set PIN'}"></label></div>
   <div class="checks"><label class="check"><input type="checkbox" id="a-on" ${u?.active!==false?'checked':''}> Login enabled</label></div>
   <div class="toolbar end">${u?`<button class="btn danger" data-action="del-access" data-id="${staffId}">Remove login</button>`:''}
    <button class="btn ghost" data-action="close-modal">Cancel</button><button class="btn primary" data-action="save-access" data-id="${staffId}">Save access</button></div>`);}
@@ -739,7 +739,7 @@ async function sendSms(to,message){const r=await fetch(apiBase()+'/api/sms',{met
  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'SMS failed');return j;}
 async function smsJob(id,tpl){if(!needCloud())return;const j=S.jobs.find(x=>x.id===id),c=client(j.clientId);
  if(!normPhone(c?.phone)){toast('No valid phone','err');return;}
- try{const r=await sendSms(c.phone,fillTpl(S.templates[tpl],j));toast('SMS sent'+(r.cost?' · '+r.cost:''),'ok');}catch(e){toast(e.message,'err');}}
+ try{const r=await sendSms(c.phone,fillTpl(S.templates[tpl],j));toast('SMS sent'+(r.cost?' Â· '+r.cost:''),'ok');}catch(e){toast(e.message,'err');}}
 async function smsTomorrow(){if(!needCloud())return;
  const rows=activeJobs().filter(j=>j.date===dISO(1)&&j.status==='Booked');
  if(!rows.length){toast('Nothing booked tomorrow','err');return;}
@@ -755,7 +755,7 @@ async function stkSend(id){if(!needCloud())return;const j=S.jobs.find(x=>x.id===
  try{const r=await fetch(apiBase()+'/api/mpesa',{method:'POST',headers:authH(),body:JSON.stringify({action:'initiate',pass:S.sync.pass,id:S.sync.id,jobId:id,amount,phone})});
   const j2=await r.json().catch(()=>({}));if(!r.ok||!j2.ok)throw new Error(j2.error||'STK failed');
   S.mpesa.push({checkout:j2.checkout,jobId:id,amount,phone,status:'pending',at:Date.now()});save();renderDrawer();render();
-  toast('Prompt sent — customer enters M-Pesa PIN','ok');pollStk(j2.checkout);}catch(e){toast(e.message,'err');}}
+  toast('Prompt sent â€” customer enters M-Pesa PIN','ok');pollStk(j2.checkout);}catch(e){toast(e.message,'err');}}
 function pollStk(checkout){if(stkTimers.has(checkout))return;let n=0;
  const t=setInterval(async()=>{n++;const done=await stkCheck(checkout,true);if(done||n>=16){clearInterval(t);stkTimers.delete(checkout);}},4000);
  stkTimers.set(checkout,t);}
@@ -765,10 +765,10 @@ async function stkCheck(checkout,silent){try{
  const m=S.mpesa.find(x=>x.checkout===checkout);
  if(j.status==='success'){if(m)m.status='success';
   if(!S.mpesaApplied.includes(checkout)){S.mpesaApplied.push(checkout);
-   if(recordPayment(j.jobId,j.amount,'M-Pesa',j.receipt||'STK',dISO()))toast('M-Pesa received — '+money(j.amount)+(j.receipt?' · '+j.receipt:''),'ok');}
+   if(recordPayment(j.jobId,j.amount,'M-Pesa',j.receipt||'STK',dISO()))toast('M-Pesa received â€” '+money(j.amount)+(j.receipt?' Â· '+j.receipt:''),'ok');}
   save();if(drawerId)renderDrawer();render();return true;}
  if(['cancelled','timeout','failed'].includes(j.status)){if(m)m.status=j.status;save();if(drawerId)renderDrawer();render();toast('M-Pesa prompt '+j.status,'err');return true;}
- if(!silent)toast('Still waiting for PIN…','ok');return false;
+ if(!silent)toast('Still waiting for PINâ€¦','ok');return false;
 }catch(e){if(!silent)toast(e.message,'err');return false;}}
 async function reconcile(){if(!S.sync.enabled||!apiBase()||isStaff())return;
  try{const r=await fetch(apiBase()+'/api/mpesa',{method:'POST',headers:authH(),body:JSON.stringify({action:'reconcile',pass:S.sync.pass,id:S.sync.id})});
@@ -794,15 +794,15 @@ function acceptLead(id){const l=S.leads.find(x=>x.id===id);if(!l)return;
  S.jobs.push(j);l.status='accepted';leadStatus(id,'accepted');audit('online request accepted',j.id,money(l.estimate));
  save();render();toast('Request converted to booking','ok');openDrawer(j.id);}
 async function loadSetup(){const st=$('#setupState');if(!st)return;
- if(!S.sync.enabled||!S.sync.url){st.textContent='Cloud sync off — turn it on below';renderQR();return;}
- st.textContent='Loading…';
+ if(!S.sync.enabled||!S.sync.url){st.textContent='Cloud sync off â€” turn it on below';renderQR();return;}
+ st.textContent='Loadingâ€¦';
  try{const r=await fetch(apiBase()+'/api/setup?pass='+encodeURIComponent(S.sync.pass),{headers:authH()});
   const j=await r.json();if(!r.ok)throw new Error(j.error||'Failed');setupCache=j;
   $('#v-env').value=j.mpesa.env||'sandbox';$('#v-short').value=j.mpesa.shortcode||'';$('#v-till').value=j.mpesa.till||'';
   $('#v-key').placeholder=j.mpesa.consumerKey||'paste Consumer Key';$('#v-secret').placeholder=j.mpesa.consumerSecret||'paste Consumer Secret';
   $('#v-pass').placeholder=j.mpesa.passkey||'paste Passkey';
   $('#v-atu').value=j.sms.username||'';$('#v-ats').value=j.sms.senderId||'';$('#v-atk').placeholder=j.sms.apiKey||'paste API key';
-  st.innerHTML=`${icon('shield',13)} M-Pesa ${j.mpesa.ready?(j.mpesa.env==='production'?'LIVE ready':'sandbox ready'):'not set'} · SMS ${j.sms.ready?'ready':'not set'}`;
+  st.innerHTML=`${icon('shield',13)} M-Pesa ${j.mpesa.ready?(j.mpesa.env==='production'?'LIVE ready':'sandbox ready'):'not set'} Â· SMS ${j.sms.ready?'ready':'not set'}`;
  }catch(e){st.textContent=e.message;}
  renderQR();}
 function bookingLink(){const b=apiBase();return b?`${b}/book?w=${encodeURIComponent(S.sync.id||'')}`:'(set your API URL below to get the link)';}
@@ -822,7 +822,7 @@ async function testVault(kind){if(!needCloud())return;
  if(!normPhone(phone)){toast('Enter a test phone number','err');return;}
  try{const r=await fetch(apiBase()+'/api/setup',{method:'POST',headers:authH(),body:JSON.stringify({action:kind==='mpesa'?'test-mpesa':'test-sms',pass:S.sync.pass,phone,to:phone,amount:1})});
   const j=await r.json();if(!r.ok)throw new Error(j.error||'Test failed');
-  toast((kind==='mpesa'?'STK prompt sent':'SMS sent')+' — '+(j.detail||'ok'),'ok');
+  toast((kind==='mpesa'?'STK prompt sent':'SMS sent')+' â€” '+(j.detail||'ok'),'ok');
   if(kind==='mpesa'&&j.checkout){S.mpesa.push({checkout:j.checkout,jobId:'SETUP',amount:1,phone,status:'pending',at:Date.now()});save();pollStk(j.checkout);}
  }catch(e){toast(e.message,'err');}}
 function printDoc(title,body){const w=window.open('','_blank');if(!w){toast('Allow pop-ups to print','err');return;}
@@ -839,35 +839,35 @@ function printQuote(id){const j=S.jobs.find(x=>x.id===id),c=client(j.clientId),n
  const exp=new Date(j.createdAt+'T12:00');exp.setDate(exp.getDate()+S.policies.quoteExpiryDays);save();audit('quote printed',id,no);
  printDoc('Quote '+no,`<div class="head"><div><h1>${esc(S.biz.name)}</h1><div class="tag">${esc(S.biz.tagline)}</div><div>Tel: ${esc(S.biz.phone)}</div></div>
   <div style="text-align:right"><span class="badge">QUOTATION</span><br><br>${no}<br>Date: ${dISO()}<br>Valid to: ${exp.toLocaleDateString('sv-SE')}</div></div>
-  <p><b>To:</b> ${esc(c?.name||'')} — ${esc(c?.phone||'')}<br><b>Site:</b> ${esc(j.address||'')}<br><b>Preferred:</b> ${esc(j.date)} ${esc(j.time||'')}</p>
+  <p><b>To:</b> ${esc(c?.name||'')} â€” ${esc(c?.phone||'')}<br><b>Site:</b> ${esc(j.address||'')}<br><b>Preferred:</b> ${esc(j.date)} ${esc(j.time||'')}</p>
   <table><tr><th>Item</th><th>Qty</th><th>Amount (${esc(S.biz.currency)})</th></tr>
   ${(j.items||[]).map(l=>`<tr><td>${esc(l.desc)}</td><td>${l.qty}</td><td>${Number(l.qty*l.price).toLocaleString()}</td></tr>`).join('')}</table>
   <p class="tot">TOTAL: ${money(jobTotal(j))}</p>
-  <p><b>Deposit to confirm (${S.policies.depositPct}%): ${money(cash(jobTotal(j)*S.policies.depositPct/100))}</b> · balance on completion.<br>
+  <p><b>Deposit to confirm (${S.policies.depositPct}%): ${money(cash(jobTotal(j)*S.policies.depositPct/100))}</b> Â· balance on completion.<br>
   M-Pesa: ${esc(S.biz.till||S.biz.phone)}. Cancellation within 24h of the visit attracts ${S.policies.cancelFeePct}% of the total.
   Prices are estimates confirmed on inspection; heavy soiling may adjust the final figure.</p>
-  <div class="foot">${esc(S.biz.name)} · ${esc(S.biz.phone)} · TikTok ${esc(S.biz.tiktok||'')}</div>`);}
+  <div class="foot">${esc(S.biz.name)} Â· ${esc(S.biz.phone)} Â· TikTok ${esc(S.biz.tiktok||'')}</div>`);}
 function printReceipt(id){const j=S.jobs.find(x=>x.id===id),c=client(j.clientId),pays=S.payments.filter(p=>p.jobId===id),paid=paidOf(id),bal=jobTotal(j)-paid;
  const no=j.receiptNo||(j.receiptNo=nextNo('r'));save();audit('receipt printed',id,no);
  printDoc('Receipt '+no,`<div class="head"><div><h1>${esc(S.biz.name)}</h1><div class="tag">${esc(S.biz.tagline)}</div><div>Tel: ${esc(S.biz.phone)}</div></div>
   <div style="text-align:right"><span class="badge" style="background:#dcfce7;color:#166534">RECEIPT</span><br><br>${no}<br>Date: ${dISO()}</div></div>
-  <p><b>Received from:</b> ${esc(c?.name||'')} — ${esc(c?.phone||'')}<br><b>Service:</b> ${esc(j.service)} on ${esc(j.date)}</p>
+  <p><b>Received from:</b> ${esc(c?.name||'')} â€” ${esc(c?.phone||'')}<br><b>Service:</b> ${esc(j.service)} on ${esc(j.date)}</p>
   <table><tr><th>Date</th><th>Method</th><th>Reference</th><th>Amount</th></tr>
-  ${pays.map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(p.method)}</td><td>${esc(p.code||'—')}</td><td>${Number(p.amount).toLocaleString()}</td></tr>`).join('')||'<tr><td colspan="4">No payments recorded.</td></tr>'}</table>
-  <p class="tot">Total paid: ${money(paid)}</p><p class="tot ${bal>0.5?'bal':'ok'}">${bal>0.5?'Balance due: '+money(bal):'FULLY PAID — Asante sana!'}</p>
-  <div class="foot">Referrals earn our gratitude — tell a friend! ${esc(S.biz.name)} · ${esc(S.biz.phone)} · TikTok ${esc(S.biz.tiktok||'')}</div>`);}
+  ${pays.map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(p.method)}</td><td>${esc(p.code||'â€”')}</td><td>${Number(p.amount).toLocaleString()}</td></tr>`).join('')||'<tr><td colspan="4">No payments recorded.</td></tr>'}</table>
+  <p class="tot">Total paid: ${money(paid)}</p><p class="tot ${bal>0.5?'bal':'ok'}">${bal>0.5?'Balance due: '+money(bal):'FULLY PAID â€” Asante sana!'}</p>
+  <div class="foot">Referrals earn our gratitude â€” tell a friend! ${esc(S.biz.name)} Â· ${esc(S.biz.phone)} Â· TikTok ${esc(S.biz.tiktok||'')}</div>`);}
 function printDay(){const t=dISO(),rows=activeJobs().filter(j=>j.date===t).sort((a,b)=>(a.order??0)-(b.order??0));
- printDoc('Day sheet',`<div class="head"><div><h1>${esc((isStaff()?STAFF.biz:S.biz).name)}</h1><div class="tag">Run sheet · ${t}</div></div></div>
+ printDoc('Day sheet',`<div class="head"><div><h1>${esc((isStaff()?STAFF.biz:S.biz).name)}</h1><div class="tag">Run sheet Â· ${t}</div></div></div>
   <table><tr><th>Time</th><th>Client</th><th>Phone</th><th>Service</th><th>Address</th><th>Team</th>${canMoney()?'<th>Total</th>':''}<th>Status</th></tr>
   ${rows.map(j=>{const c=client(j.clientId);return`<tr><td>${esc(j.time||'')}</td><td>${esc(c?.name||'')}</td><td>${esc(c?.phone||'')}</td><td>${esc(j.service)}</td><td>${esc(j.address||'')}</td>
    <td>${(j.staffIds||[]).map(id=>esc((isStaff()?STAFF.staff:S.staff).find(s=>s.id===id)?.name.split(' ')[0]||'')).join(', ')}</td>${canMoney()?`<td>${Number(jobTotal(j)).toLocaleString()}</td>`:''}<td>${esc(j.status)}</td></tr>`;}).join('')}</table>
   <p>Supervisor signature: ____________________</p>`);}
-function printRates(){printDoc('Price list',`<div class="head"><div><h1>${esc(S.biz.name)}</h1><div class="tag">Price list · ${dISO()}</div></div><div>Tel: ${esc(S.biz.phone)}</div></div>
+function printRates(){printDoc('Price list',`<div class="head"><div><h1>${esc(S.biz.name)}</h1><div class="tag">Price list Â· ${dISO()}</div></div><div>Tel: ${esc(S.biz.phone)}</div></div>
  <table><tr><th>Service item</th><th>Rate</th><th>Minimum</th></tr>
- ${S.rates.filter(r=>r.active&&r.public!==false).map(r=>`<tr><td>${esc(r.label)}</td><td>${money(r.rate)}${r.method==='area'?` per ${r.unit==='m'?'m²':'sq ft'}`:r.method==='item'?` per ${esc(r.unit)}`:r.method==='room'?' per room':r.method==='hour'?' per hour':''}</td><td>${r.min?money(r.min):'—'}</td></tr>`).join('')}</table>
- <p>Transport: ${S.zones.map(z=>esc(z.name)+' '+money(z.fee)).join(' · ')}</p>
+ ${S.rates.filter(r=>r.active&&r.public!==false).map(r=>`<tr><td>${esc(r.label)}</td><td>${money(r.rate)}${r.method==='area'?` per ${r.unit==='m'?'mÂ²':'sq ft'}`:r.method==='item'?` per ${esc(r.unit)}`:r.method==='room'?' per room':r.method==='hour'?' per hour':''}</td><td>${r.min?money(r.min):'â€”'}</td></tr>`).join('')}</table>
+ <p>Transport: ${S.zones.map(z=>esc(z.name)+' '+money(z.fee)).join(' Â· ')}</p>
  <p>Deposit ${S.policies.depositPct}% confirms a booking. Weekend +${S.policies.weekendPct}%, urgent +${S.policies.urgentPct}%.</p>
- <div class="foot">${esc(S.biz.name)} · ${esc(S.biz.phone)} · TikTok ${esc(S.biz.tiktok||'')}</div>`);}
+ <div class="foot">${esc(S.biz.name)} Â· ${esc(S.biz.phone)} Â· TikTok ${esc(S.biz.tiktok||'')}</div>`);}
 const rr=(x,a,b,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h);};
 async function shareProof(id){
  const j=S.jobs.find(x=>x.id===id);
@@ -882,7 +882,7 @@ async function shareProof(id){
  const spark=(px,py,s,col)=>{x.fillStyle=col;x.beginPath();x.moveTo(px,py-s);x.lineTo(px+s*.3,py-s*.3);x.lineTo(px+s,py);x.lineTo(px+s*.3,py+s*.3);x.lineTo(px,py+s);x.lineTo(px-s*.3,py+s*.3);x.lineTo(px-s,py);x.lineTo(px-s*.3,py-s*.3);x.closePath();x.fill();};
  spark(990,90,40,'#c8f542');spark(930,160,20,'#c8f542');
  x.fillStyle='#fff';x.font='800 62px "Bricolage Grotesque",Arial';x.fillText(S.biz.name,54,110);
- x.fillStyle='#c8f542';x.font='700 34px Arial';x.fillText('BEFORE & AFTER — proof, not promises',54,165);
+ x.fillStyle='#c8f542';x.font='700 34px Arial';x.fillText('BEFORE & AFTER â€” proof, not promises',54,165);
  const draw=(img,y,label,col)=>{const ih=470,iw=W-108;x.save();rr(x,54,y,iw,ih,26);x.clip();
   const s=Math.max(iw/img.width,ih/img.height);x.drawImage(img,54+(iw-img.width*s)/2,y+(ih-img.height*s)/2,img.width*s,img.height*s);x.restore();
   x.fillStyle=col;rr(x,74,y+22,220,58,16);x.fill();x.fillStyle='#fff';x.font='800 34px Arial';x.fillText(label,98,y+62);};
@@ -890,7 +890,7 @@ async function shareProof(id){
  x.fillStyle='#c8f542';rr(x,54,1210,W-108,96,22);x.fill();
  x.fillStyle='#101c56';x.font='800 44px "Bricolage Grotesque",Arial';x.fillText('Book now: '+S.biz.phone,84,1272);
  const blob=await new Promise(r=>c.toBlob(r,'image/png')),file=new File([blob],'shinecity-before-after.png',{type:'image/png'});
- if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:`Sparkled by ${S.biz.name} — ${S.biz.phone}`});toast('Shared','ok');return;}catch(e){}}
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:`Sparkled by ${S.biz.name} â€” ${S.biz.phone}`});toast('Shared','ok');return;}catch(e){}}
  const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=file.name;l.click();setTimeout(()=>URL.revokeObjectURL(u),4000);
  toast('Proof image downloaded','ok');}
 function dl(n,c,t){const b=new Blob([c],{type:t}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),4000);}
@@ -900,7 +900,7 @@ const exportPay=()=>{const m=$('#m-month')?.value||mKey();dl('payments-'+m+'.csv
 const exportExp=()=>{const m=$('#m-month')?.value||mKey();dl('expenses-'+m+'.csv',csv(S.expenses.filter(e=>mKey(e.date)===m),['date','category','amount','note']),'text/csv');};
 const exportClients=()=>dl('clients.csv',csv(S.clients,['name','phone','location','type','referral','notes']),'text/csv');
 const exportAudit=()=>dl('activity-log.csv',csv(S.audit,['at','who','act','target','detail']),'text/csv');
-const syncLabel=()=>({local:'Local device only',ok:'Cloud synced',busy:'Syncing…',err:'Sync error — local safe'}[syncState]);
+const syncLabel=()=>({local:'Local device only',ok:'Cloud synced',busy:'Syncingâ€¦',err:'Sync error â€” local safe'}[syncState]);
 function syncPill(){const p=$('#syncPill');p.innerHTML=icon(syncState==='ok'?'cloud':syncState==='err'?'cloud-off':'cloud',13)+' '+syncLabel();
  p.className='sync-pill '+(syncState==='ok'?'ok':syncState==='err'?'err':syncState==='busy'?'busy':'');}
 function scheduleSync(){if(isStaff()||!S.sync.enabled||!S.sync.url)return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>pushSync(false),2500);}
@@ -909,7 +909,7 @@ async function pushSync(manual){if(!S.sync.enabled||!S.sync.url||!S.sync.id){if(
  try{const r=await fetch(S.sync.url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:S.sync.id,pass:S.sync.pass,updated:S.meta.updatedAt,data:S})});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Sync failed');
   syncState='ok';if(j.kept==='newer-cloud')await pullSync(false);else if(manual)toast('Pushed to cloud','ok');
- }catch(e){syncState='err';if(manual)toast('Sync failed — data safe locally','err');}
+ }catch(e){syncState='err';if(manual)toast('Sync failed â€” data safe locally','err');}
  syncPill();}
 async function pullSync(manual){if(!S.sync.enabled||!S.sync.url||!S.sync.id){if(manual)toast('Configure cloud sync first','err');return;}
  syncState='busy';syncPill();
@@ -923,10 +923,10 @@ async function pullSync(manual){if(!S.sync.enabled||!S.sync.url||!S.sync.id){if(
 async function fillGateUsers(){
  const ws=$('#g-ws').value.trim()||S.sync.id,sel2=$('#g-user');
  let users=S.users.filter(u=>u.active);
- sel2.innerHTML=users.map(u=>`<option value="${u.id}">${esc(u.name)} — ${u.role}</option>`).join('');
+ sel2.innerHTML=users.map(u=>`<option value="${u.id}">${esc(u.name)} â€” ${u.role}</option>`).join('');
  if(S.sync.enabled&&S.sync.url&&ws){
   try{const r=await fetch(apiBase()+'/api/auth?w='+encodeURIComponent(ws));const j=await r.json();
-   if(r.ok&&j.users?.length){sel2.innerHTML=j.users.map(u=>`<option value="${u.id}">${esc(u.name)} — ${u.role}</option>`).join('');$('#gateBiz').textContent=j.biz;}
+   if(r.ok&&j.users?.length){sel2.innerHTML=j.users.map(u=>`<option value="${u.id}">${esc(u.name)} â€” ${u.role}</option>`).join('');$('#gateBiz').textContent=j.biz;}
   }catch(e){}
  }
 }
@@ -941,7 +941,7 @@ async function doLogin(){
    if(j.role==='owner'){S.sync.id=ws;const local=S.users.find(u=>u.id===userId);if(local)local.pinHash=pinH(pin);save();}
    else{STAFF=j.data;store.set('sc.staff',JSON.stringify(STAFF));}
    enter();return;
-  }catch(e){if(/PIN|not found|inactive/i.test(e.message)){toast(e.message,'err');return;}}
+  }catch(e){if(/wrong pin|inactive/i.test(e.message)){toast(e.message,'err');return;}}
  }
  const u=S.users.find(x=>x.id===userId&&x.active);
  if(!u||u.pinHash!==pinH(pin)){toast('Wrong PIN','err');return;}
@@ -964,18 +964,18 @@ async function staffPatch(jobId,patch){
   if(patch.checks)j.checks=patch.checks;if(typeof patch.consent==='boolean')j.consent=patch.consent;
   if(patch.status){if(patch.status==='Done'&&STAFF.policies.requireDoneApproval){j.pendingDone=true;}else{j.status=patch.status;j.pendingDone=false;}}
   if(patch.photo){j.photos=j.photos||[];j.photos.push({id:uid(),kind:patch.photo.kind,dataUrl:patch.photo.dataUrl});}
-  store.set('sc.staff',JSON.stringify(STAFF));renderDrawer();render();toast('Saved on device — will sync when online','ok');return;}
+  store.set('sc.staff',JSON.stringify(STAFF));renderDrawer();render();toast('Saved on device â€” will sync when online','ok');return;}
  try{const r=await fetch(apiBase()+'/api/auth',{method:'POST',headers:authH(),body:JSON.stringify({action:'updateJob',jobId,patch})});
   const j=await r.json();if(!r.ok)throw new Error(j.error||'Failed');
   STAFF=j.data;store.set('sc.staff',JSON.stringify(STAFF));renderDrawer();render();toast('Saved','ok');
  }catch(e){toast(e.message,'err');}}
-async function staffRefresh(){if(SES.offline||!SES.token){toast('Offline — showing cached jobs','err');return;}
+async function staffRefresh(){if(SES.offline||!SES.token){toast('Offline â€” showing cached jobs','err');return;}
  try{const r=await fetch(apiBase()+'/api/auth',{method:'POST',headers:authH(),body:JSON.stringify({action:'refresh'})});
   const j=await r.json();if(!r.ok)throw new Error(j.error||'Failed');STAFF=j.data;store.set('sc.staff',JSON.stringify(STAFF));render();toast('Refreshed','ok');
  }catch(e){toast(e.message,'err');}}
 function applyTheme(){document.documentElement.dataset.theme=S.theme;document.documentElement.dataset.accent=S.accent;$('#themeBtn').innerHTML=icon(S.theme==='dark'?'sun':'moon',18);}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;});
-const doInstall=()=>{if(installEvt){installEvt.prompt();installEvt=null;}else toast('Android: menu → Install app · iPhone: Share → Add to Home Screen','ok');};
+const doInstall=()=>{if(installEvt){installEvt.prompt();installEvt=null;}else toast('Android: menu â†’ Install app Â· iPhone: Share â†’ Add to Home Screen','ok');};
 let dragId=null;
 function bindDrag(){$$('#todayList .drag-row').forEach(row=>{
  row.addEventListener('dragstart',e=>{dragId=row.dataset.id;row.classList.add('dragging');e.dataTransfer.effectAllowed='move';});
@@ -995,7 +995,7 @@ function renderSearch(q){const p=$('#searchPanel');if(!q){p.classList.add('hidde
  const cs=(isStaff()?STAFF.clients:S.clients).filter(c=>c.name.toLowerCase().includes(q)||c.phone.includes(q)).slice(0,4);
  const js=jobsAll().filter(j=>j.service.toLowerCase().includes(q)||(client(j.clientId)?.name||'').toLowerCase().includes(q)).slice(0,5);
  p.innerHTML=cs.map(c=>`<div class="p-row" data-action="${canEdit()?'edit-client':'open-client-jobs'}" data-id="${c.id}"><span class="avatar" style="width:32px;height:32px;font-size:.75rem;background:${hueFor(c.name)}">${initials(c.name)}</span><div class="grow"><b>${esc(c.name)}</b><small>${esc(c.phone)}</small></div></div>`).join('')
-  +js.map(j=>`<div class="p-row" data-action="open-job" data-id="${j.id}"><span>${icon('calendar',16)}</span><div class="grow"><b>${esc(client(j.clientId)?.name||'')} — ${esc(j.service.split('(')[0])}</b><small>${esc(j.date)} · ${j.status}</small></div></div>`).join('')
+  +js.map(j=>`<div class="p-row" data-action="open-job" data-id="${j.id}"><span>${icon('calendar',16)}</span><div class="grow"><b>${esc(client(j.clientId)?.name||'')} â€” ${esc(j.service.split('(')[0])}</b><small>${esc(j.date)} Â· ${j.status}</small></div></div>`).join('')
   ||'<div class="p-row"><small class="muted">No matches.</small></div>';
  p.classList.remove('hidden');}
 function renderAlerts(){const a=alerts(),p=$('#alertsPanel');
@@ -1020,14 +1020,14 @@ document.addEventListener('click',e=>{
  'close-drawer':closeDrawer,'close-modal':closeModal,
  'set-status':()=>{const j=jobsAll().find(x=>x.id===id);
   if(isStaff()){staffPatch(id,{status:el.dataset.status});return;}
-  j.status=el.dataset.status;j.pendingDone=false;audit('status → '+j.status,id);save();renderDrawer();render();
+  j.status=el.dataset.status;j.pendingDone=false;audit('status â†’ '+j.status,id);save();renderDrawer();render();
   if(j.status==='Done'&&isFum(j))toast('Bedbugs need a 2nd visit ~14 days later','ok',{label:'Book follow-up',fn:()=>followup(id)});},
  'approve-done':()=>{const j=S.jobs.find(x=>x.id===id);j.status='Done';j.pendingDone=false;audit('completion approved',id);save();renderDrawer();render();toast('Approved','ok');},
  'reject-done':()=>{const j=S.jobs.find(x=>x.id===id);j.pendingDone=false;j.status='In Progress';audit('completion rejected',id);save();renderDrawer();render();},
  'add-line':()=>{formLines.push({desc:'',qty:1,price:0});renderLines();},
  'del-line':()=>{formLines.splice(+el.dataset.i,1);renderLines();},
  'calc-add':()=>{const i=currentCalcInput(),l=computeLine(i,S.rates,S.addons);
-  if(!l||l.qty<=0){toast('Enter a measurement first','err');return;}calcLines.push(i);renderCalc();toast(l.desc+' — '+money(l.total),'ok');},
+  if(!l||l.qty<=0){toast('Enter a measurement first','err');return;}calcLines.push(i);renderCalc();toast(l.desc+' â€” '+money(l.total),'ok');},
  'calc-del':()=>{calcLines.splice(+el.dataset.i,1);renderCalc();},
  'save-job':saveJob,
  'add-payment':()=>{const amt=+$('#pay-amt').value;if(!amt||amt<=0){toast('Enter amount','err');return;}
@@ -1079,7 +1079,7 @@ document.addEventListener('click',e=>{
  'save-rate':()=>{const label=$('#r-label').value.trim();if(!label){toast('Label required','err');return;}
   const b={label,service:$('#r-service').value,method:$('#r-method').value,rate:+$('#r-rate').value||0,unit:$('#r-unit').value,min:+$('#r-min').value||0,public:$('#r-public').checked,active:true};
   const ex=S.rates.find(x=>x.id===$('#r-id').value);
-  if(ex){audit('rate changed',ex.id,`${ex.label}: ${ex.rate} → ${b.rate}`);Object.assign(ex,b);}else S.rates.push({id:uid(),...b});
+  if(ex){audit('rate changed',ex.id,`${ex.label}: ${ex.rate} â†’ ${b.rate}`);Object.assign(ex,b);}else S.rates.push({id:uid(),...b});
   save();closeModal();render();toast('Rate saved','ok');},
  'toggle-rate-public':()=>{const r=S.rates.find(x=>x.id===id);r.public=r.public===false;save();render();},
  'del-rate':()=>{const i=S.rates.findIndex(x=>x.id===id),[r]=S.rates.splice(i,1);save();render();undo('Rate deleted',()=>{S.rates.push(r);save();render();});},
@@ -1114,12 +1114,12 @@ document.addEventListener('click',e=>{
  'del-staff':()=>{const i=S.staff.findIndex(x=>x.id===id),[s]=S.staff.splice(i,1);S.users=S.users.filter(u=>u.id!==id);save();render();undo('Member removed',()=>{S.staff.push(s);save();render();});},
  'edit-access':()=>accessModal(id),
  'save-access':()=>{const pin=$('#a-pin').value,ex=S.users.find(u=>u.id===id);
-  if(!ex&&!/^\d{4,8}$/.test(pin)){toast('Set a 4–8 digit PIN','err');return;}
-  if(pin&&!/^\d{4,8}$/.test(pin)){toast('PIN must be 4–8 digits','err');return;}
+  if(!ex&&!/^\d{4,8}$/.test(pin)){toast('Set a 4â€“8 digit PIN','err');return;}
+  if(pin&&!/^\d{4,8}$/.test(pin)){toast('PIN must be 4â€“8 digits','err');return;}
   const b={role:$('#a-role').value,active:$('#a-on').checked};
   if(ex){Object.assign(ex,b);if(pin)ex.pinHash=pinH(pin);}
   else S.users.push({id,name:S.staff.find(s=>s.id===id)?.name||'User',phone:S.staff.find(s=>s.id===id)?.phone||'',pinHash:pinH(pin),...b});
-  audit('access changed',id,b.role);save();closeModal();render();toast('Access saved — they sign in with this PIN','ok');},
+  audit('access changed',id,b.role);save();closeModal();render();toast('Access saved â€” they sign in with this PIN','ok');},
  'del-access':()=>{S.users=S.users.filter(u=>u.id!==id);save();closeModal();render();toast('Login removed','ok');},
  'new-item':()=>simpleModal('Add stock item',[{id:'it-name',label:'Item'},{id:'it-unit',label:'Unit',value:'L'},{id:'it-qty',label:'Quantity',type:'number',value:0},{id:'it-min',label:'Alert below',type:'number',value:5}],'save-item'),
  'edit-item':()=>{const i=S.stock.find(x=>x.id===id);simpleModal('Edit item',[{id:'it-name',label:'Item',value:i.name},{id:'it-unit',label:'Unit',value:i.unit},{id:'it-qty',label:'Quantity',type:'number',value:i.qty},{id:'it-min',label:'Alert below',type:'number',value:i.min}],'save-item',id);},
@@ -1138,7 +1138,7 @@ document.addEventListener('click',e=>{
  'download-qr':()=>{const b=apiBase();if(!b){toast('Set API URL first','err');return;}window.open(b+'/api/qr?text='+encodeURIComponent(bookingLink()),'_blank');},
  'save-vault':saveVault,'test-mpesa':()=>testVault('mpesa'),'test-sms':()=>testVault('sms'),
  'save-pin':()=>{const u=S.users.find(x=>x.id===SES.userId);if(!u||u.pinHash!==pinH($('#p-old').value)){toast('Current PIN wrong','err');return;}
-  const n=$('#p-new').value;if(!/^\d{4,8}$/.test(n)){toast('PIN must be 4–8 digits','err');return;}
+  const n=$('#p-new').value;if(!/^\d{4,8}$/.test(n)){toast('PIN must be 4â€“8 digits','err');return;}
   u.pinHash=pinH(n);save();$('#p-old').value=$('#p-new').value='';toast('PIN changed','ok');},
  'export-json':()=>{dl('shinecity-backup-'+dISO()+'.json',JSON.stringify(S,null,1),'application/json');toast('Backup downloaded','ok');},
  'import-json':()=>$('#fileImport').click(),
@@ -1195,7 +1195,7 @@ $('#fileImport').addEventListener('change',async e=>{
  try{const j=JSON.parse(await f.text());if(!Array.isArray(j.clients)||!Array.isArray(j.jobs))throw 0;
   S=j;migrate();save();applyTheme();render();toast('Backup restored','ok');}catch(err){toast('Invalid backup file','err');}
 });
-function bootError(msg){const e=$('#bootErr');if(e){e.classList.remove('hidden');e.textContent='Startup issue: '+msg+' — the app is still usable; reload if needed.';}}
+function bootError(msg){const e=$('#bootErr');if(e){e.classList.remove('hidden');e.textContent='Startup issue: '+msg+' â€” the app is still usable; reload if needed.';}}
 window.addEventListener('error',ev=>bootError(ev.message||'script error'));
 (function boot(){
  try{
