@@ -447,7 +447,7 @@ function vStock(){const rows=isStaff()?STAFF.stock:S.stock;
 function vSettings(){const s=S.sync,pb=S.publicBooking,link=bookingLink();
  return`<h2>${icon('sliders',20)} Settings</h2>
  <div class="card good"><div class="card-head"><h3>${icon('key',16)} Payments & SMS — connect M-Pesa and texts</h3><span class="tag" id="setupState">Loading…</span></div>
-  <p class="muted small">Everything is stored <b>encrypted on your server</b> and only unlocked with your workspace passphrase. Fields show masked values after saving — paste a new value to replace it, leave blank to keep it.</p>
+  <p class="muted small">Your payment details are kept <b>private on your server</b> and only open with your workspace key. Once saved, fields show dots for safety — paste a new value to change it, or leave it blank to keep what is there.</p>
   <div class="steps">
    <div class="step"><div><b>M-Pesa Till or Paybill.</b> To get paid by M-Pesa you need a Lipa na M-Pesa Paybill or a Buy Goods Till — a personal phone number cannot receive payments. A Till is free from Safaricom.</div></div>
    <div class="step"><div><b>Daraja app.</b> Create a free app at developer.safaricom.co.ke and copy the two keys it gives you. The test mode is for trying things out; for real money press <b>Go Live</b> and Safaricom emails you the <b>Passkey</b>.</div></div>
