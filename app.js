@@ -1237,3 +1237,37 @@ function showGateSafe(){try{$('#gate').classList.remove('hidden');$('#shell').cl
   window.addEventListener('focus',tidy);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)tidy();});
 })();
+
+
+/* SELF-HEAL + ONE-LINK SETUP */
+(function(){
+  var DEF={inprogress:'Hi {name}, {biz} is on the way to {address} now. ETA {time}. See you soon!',ready:'Hi {name}, your {service} at {address} is done and ready. Total {total}. Thank you!',paid:'Hi {name}, payment of {total} received. Thank you for choosing {biz}!'};
+  function heal(){
+    try{
+      // remove duplicate template fields (keep first)
+      ['t-inprogress','t-ready','t-paid'].forEach(function(id){
+        var els=document.querySelectorAll('[id="'+id+'"]');
+        for(var i=1;i<els.length;i++){var l=els[i].closest('label');if(l)l.remove();}
+      });
+      // fill empty template boxes
+      ['inprogress','ready','paid'].forEach(function(k){
+        var el=document.getElementById('t-'+k);
+        if(el&&!el.value.trim()&&DEF[k])el.value=DEF[k];
+      });
+    }catch(e){}
+  }
+  // one-link connect: ?connect=PASSPHRASE
+  try{
+    var q=new URLSearchParams(location.search);
+    var pass=q.get('connect');
+    if(pass&&typeof S!=='undefined'&&S){
+      S.sync.pass=pass;S.sync.enabled=true;
+      if(typeof apiBase==='function')S.sync.url=apiBase()+'/api/sync';
+      if(typeof SES!=='undefined'&&SES&&SES.ws)S.sync.id=SES.ws;
+      try{store.set(LS,JSON.stringify(S));}catch(e){}
+      history.replaceState(null,'',location.pathname);
+      setTimeout(function(){if(typeof pullSync==='function')pullSync(true);},400);
+    }
+  }catch(e){}
+  heal();setInterval(heal,2500);
+})();
