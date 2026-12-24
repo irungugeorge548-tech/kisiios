@@ -33,7 +33,7 @@ export default async function handler(req,res){
       if(!phone) return res.status(400).json({error:'Invalid number'});
       if(amount<1) return res.status(400).json({error:'Amount too small'});
       const { t, hb } = await token(m); const ts=eatTs();
-      const payload={BusinessShortCode:String(m.shortcode),Password:Buffer.from(String(m.shortcode)+m.passkey+ts).toString('base64'),Timestamp:ts,TransactionType:m.till?'CustomerBuyGoodsOnline':'CustomerPayBillOnline',Amount:amount,PartyA:phone,PartyB:String(m.till||m.shortcode),PhoneNumber:phone,CallBackURL:`${base(req)}/api/mpesa-callback`,AccountReference:clean('ShineCity'),TransactionDescription:clean('Payment')};
+      const payload={BusinessShortCode:String(m.shortcode),Password:Buffer.from(String(m.shortcode)+m.passkey+ts).toString('base64'),Timestamp:ts,TransactionType:m.till?'CustomerBuyGoodsOnline':'CustomerPayBillOnline',Amount:amount,PartyA:phone,PartyB:String(m.till||m.shortcode),PhoneNumber:phone,CallBackURL:`${base(req)}/api/mpesa-callback`,AccountReference:clean(b.ref||'ShineCity'),TransactionDescription:clean('Payment')};
       const r=await fetch(`${hb}/mpesa/stkpush/v1/processrequest`,{method:'POST',headers:{Authorization:`Bearer ${t}`,'Content-Type':'application/json'},body:JSON.stringify(payload)});
       const j=await r.json().catch(()=>({}));
       if(j.ResponseCode!=='0') return res.status(502).json({error:`Daraja [${j.ResponseCode}] ${j.ResponseDescription||'rejected'}`});

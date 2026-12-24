@@ -427,7 +427,7 @@ function vTeam(){
    <div><b>${esc(s.name)}</b><br><span class="tag">${esc(s.role)}</span> ${u?`<span class="chip st-Booked">${esc(u.role)} login</span>`:'<span class="chip st-Cancelled">no login</span>'}</div></div>
   <div class="kv"><span>${icon('phone',13)} ${esc(s.phone)}</span></div><div class="kv"><span>Jobs this month</span><b>${n}</b></div>
   <div class="acts"><a class="btn tiny wa" href="https://wa.me/${normPhone(s.phone)||''}" target="_blank" rel="noopener">${icon('whatsapp',13)}</a>
-   <a class="btn tiny" href="tel:${esc(s.phone.replace(/\s/g,''))}">${icon('phone',13)}</a>
+   <a class="btn tiny" href="tel:${esc(s.phone.replace(/\s/g,''))}">${icon('phone',13)}</a><a class="btn tiny" href="sms:${esc(s.phone.replace(/\s/g,''))}">SMS</a>
    <button class="btn tiny" data-action="edit-staff" data-id="${s.id}">${icon('edit',12)}</button>
    ${isOwner()?`<button class="btn tiny" data-action="edit-access" data-id="${s.id}">${icon('key',12)} Access</button>
    <button class="btn tiny danger" data-action="del-staff" data-id="${s.id}">${icon('trash',12)}</button>`:''}</div></div>`;}).join('')}</div>
@@ -446,12 +446,12 @@ function vStock(){const rows=isStaff()?STAFF.stock:S.stock;
    <div style="display:flex;gap:6px">${isOwner()?`<button class="btn tiny" data-action="edit-item" data-id="${i.id}">${icon('edit',12)}</button><button class="btn tiny danger" data-action="del-item" data-id="${i.id}">${icon('trash',12)}</button>`:''}</div></div>`;}).join('')||empty('box','No items yet.')}</div>`;}
 function vSettings(){const s=S.sync,pb=S.publicBooking,link=bookingLink();
  return`<h2>${icon('sliders',20)} Settings</h2>
- <div class="card good"><div class="card-head"><h3>${icon('key',16)} Payments & SMS setup — paste her credentials here</h3><span class="tag" id="setupState">Loading…</span></div>
+ <div class="card good"><div class="card-head"><h3>${icon('key',16)} Payments & SMS — connect M-Pesa and texts</h3><span class="tag" id="setupState">Loading…</span></div>
   <p class="muted small">Everything is stored <b>encrypted on your server</b> and only unlocked with your workspace passphrase. Fields show masked values after saving — paste a new value to replace it, leave blank to keep it.</p>
   <div class="steps">
-   <div class="step"><div><b>M-Pesa Till or Paybill.</b> You need a Lipa na M-Pesa Till (Buy Goods) or Paybill to receive payments — a personal number cannot receive STK. A Till is free from Safaricom.</div></div>
-   <div class="step"><div><b>Daraja app.</b> developer.safaricom.co.ke → create app → copy <b>Consumer Key</b> and <b>Consumer Secret</b>. Sandbox is for testing only; for real payments press <b>Go Live</b> with your Till/Paybill and Safaricom sends the <b>Passkey</b>.</div></div>
-   <div class="step"><div><b>Paste below.</b> Shortcode = your Paybill, or the head-office number for a Till. If you use a Till, put the Till number in the Till field too.</div></div>
+   <div class="step"><div><b>M-Pesa Till or Paybill.</b> To get paid by M-Pesa you need a Lipa na M-Pesa Paybill or a Buy Goods Till — a personal phone number cannot receive payments. A Till is free from Safaricom.</div></div>
+   <div class="step"><div><b>Daraja app.</b> Create a free app at developer.safaricom.co.ke and copy the two keys it gives you. The test mode is for trying things out; for real money press <b>Go Live</b> and Safaricom emails you the <b>Passkey</b>.</div></div>
+   <div class="step"><div><b>Paste below.</b> Paybill = your business number plus an account number. Till = just the till number. The app files every payment under the job number automatically, so you can see who paid.</div></div>
    <div class="step"><div><b>Africa's Talking.</b> africastalking.com → Settings → API key. Username <span class="code">sandbox</span> for free tests. SMS ≈ KES 0.80 each. Sender ID optional.</div></div>
   </div>
   <h4>M-Pesa (Daraja)</h4>
@@ -532,7 +532,7 @@ function renderDrawer(){
  <div class="card" style="margin:0 0 12px"><div style="display:flex;gap:11px;align-items:center">
   <span class="avatar" style="background:${hueFor(c?.name||'?')}">${initials(c?.name)}</span>
   <div><b>${esc(c?.name||'')}</b><br><small class="muted">${icon('phone',12)} ${esc(c?.phone||'')} · ${icon('pin',12)} ${esc(j.address||c?.location||'')}</small></div>
-  ${canMoney()?`<a class="btn tiny" style="margin-left:auto" href="tel:${esc((c?.phone||'').replace(/\s/g,''))}">${icon('phone',13)}</a>
+  ${canMoney()?`<a class="btn tiny" style="margin-left:auto" href="tel:${esc((c?.phone||'').replace(/\s/g,''))}">${icon('phone',13)}</a><a class="btn tiny" href="sms:${esc((c?.phone||'').replace(/\s/g,''))}">SMS</a>
   <button class="btn tiny wa" data-action="wa-job" data-tpl="chat" data-id="${j.id}">${icon('whatsapp',13)}</button>`:''}</div>
   <div class="kv" style="margin-top:10px"><span>${icon('calendar',13)} ${esc(j.date)} · ${esc(j.time||'')}</span>
    <span>${icon('hardhat',13)} ${(j.staffIds||[]).map(id=>esc((staffMode?STAFF.staff:S.staff).find(s=>s.id===id)?.name.split(' ')[0]||'')).join(', ')||'Unassigned'}</span></div>
