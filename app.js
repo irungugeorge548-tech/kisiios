@@ -449,15 +449,15 @@ function vSettings(){const s=S.sync,pb=S.publicBooking,link=bookingLink();
  <div class="card good"><div class="card-head"><h3>${icon('key',16)} Payments & SMS — connect M-Pesa and texts</h3><span class="tag" id="setupState">Loading…</span></div>
   <p class="muted small">Your payment details are kept <b>private on your server</b> and only open with your workspace key. Once saved, fields show dots for safety — paste a new value to change it, or leave it blank to keep what is there.</p>
   <div class="steps">
-   <div class="step"><div><b>M-Pesa Till or Paybill.</b> To get paid by M-Pesa you need a Lipa na M-Pesa Paybill or a Buy Goods Till — a personal phone number cannot receive payments. A Till is free from Safaricom.</div></div>
-   <div class="step"><div><b>Daraja app.</b> Create a free app at developer.safaricom.co.ke and copy the two keys it gives you. The test mode is for trying things out; for real money press <b>Go Live</b> and Safaricom emails you the <b>Passkey</b>.</div></div>
-   <div class="step"><div><b>Paste below.</b> Paybill = your business number plus an account number. Till = just the till number. The app files every payment under the job number automatically, so you can see who paid.</div></div>
-   <div class="step"><div><b>Africa's Talking.</b> africastalking.com → Settings → API key. Username <span class="code">sandbox</span> for free tests. SMS ≈ KES 0.80 each. Sender ID optional.</div></div>
+   
+   
+   
+   
   </div>
   <h4>M-Pesa (Daraja)</h4>
-  <div class="grid"><label>Environment<select id="v-env"><option value="sandbox">Sandbox (test money)</option><option value="production">Production (real money)</option></select></label>
-   <label>Shortcode / Paybill<input id="v-short" placeholder="174379 or her paybill"></label>
-   <label>Till number (Buy Goods)<input id="v-till" placeholder="Leave blank for Paybill"></label>
+  <div class="grid"><label>Environment<select id="v-env"><option value="sandbox">Practice mode</option><option value="production">Production (real money)</option></select></label>
+   <label>M-Pesa Number<input id="v-short" placeholder="174379 or her paybill"></label>
+   <label>Till number (Buy Goods)<input id="v-till" placeholder="Only for Till"></label>
    <label>Consumer Key<input id="v-key" placeholder="paste"></label>
    <label>Consumer Secret<input id="v-secret" type="password" placeholder="paste"></label>
    <label>Passkey<input id="v-pass" type="password" placeholder="from Daraja / Safaricom"></label></div>
