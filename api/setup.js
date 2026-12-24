@@ -54,7 +54,7 @@ export default async function handler(req,res){
       const amount = Math.max(1, Math.round(+b.amount||1));
       let tk; try{ tk = await tokenFor(m); }catch(e){ return res.status(502).json({error:e.message}); }
       const ts = eatTs();
-      const payload = {BusinessShortCode:String(m.shortcode),Password:Buffer.from(String(m.shortcode)+m.passkey+ts).toString('base64'),Timestamp:ts,TransactionType:m.till?'CustomerBuyGoodsOnline':'CustomerPayBillOnline',Amount:amount,PartyA:phone,PartyB:String(m.till||m.shortcode),PhoneNumber:phone,CallBackURL:`${base(req)}/api/mpesa-callback`,AccountReference:clean('ShineCityTest'),TransactionDescription:clean('Test')};
+      const payload = {BusinessShortCode:String(m.shortcode),Password:Buffer.from(String(m.shortcode)+m.passkey+ts).toString('base64'),Timestamp:ts,TransactionType:m.till?'CustomerBuyGoodsOnline':'CustomerPayBillOnline',Amount:amount,PartyA:phone,PartyB:String(m.till||m.shortcode),PhoneNumber:phone,CallBackURL:`${base(req)}/api/mpesa-callback`,AccountReference:'Pay123',TransactionDescription:'Test'};
       const r = await fetch(`${tk.hb}/mpesa/stkpush/v1/processrequest`,{method:'POST',headers:{Authorization:`Bearer ${tk.token}`,'Content-Type':'application/json'},body:JSON.stringify(payload)});
       const j = await r.json().catch(()=>({}));
       if(j.ResponseCode!=='0') return res.status(502).json({error:`Daraja [${j.ResponseCode}] ${j.ResponseDescription||j.errorMessage||'rejected'}`,sent:{ref:payload.AccountReference,desc:payload.TransactionDescription,type:payload.TransactionType,partyB:payload.PartyB,amount:payload.Amount}});
