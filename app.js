@@ -1211,5 +1211,3 @@ window.addEventListener('error',ev=>bootError(ev.message||'script error'));
  }catch(err){bootError(err.message||String(err));showGateSafe();}
 })();
 function showGateSafe(){try{$('#gate').classList.remove('hidden');$('#shell').classList.add('hidden');}catch(e){}}
-/* auto-add SMS button beside every Call button (debounced) */
-(function(){var t=0;function scan(){document.querySelectorAll('a[href^="tel:"]').forEach(function(a){if(a.dataset.sms)return;var n=a.href.slice(4);var s=document.createElement('a');s.className='btn tiny';s.href='sms:'+n;s.textContent='SMS';s.dataset.sms='1';a.insertAdjacentElement('afterend',s);});}var mo=new MutationObserver(function(){clearTimeout(t);t=setTimeout(scan,120);});mo.observe(document.documentElement,{childList:true,subtree:true});scan();})();
