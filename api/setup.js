@@ -66,7 +66,7 @@ export default async function handler(req,res){
       const ts = eatTs();
       const payload = { BusinessShortCode:String(m.shortcode), Password:Buffer.from(String(m.shortcode)+m.passkey+ts).toString('base64'), Timestamp:ts,
         TransactionType: m.till ? 'CustomerBuyGoodsOnline' : 'CustomerPayBillOnline', Amount:amount, PartyA:phone, PartyB:String(m.till||m.shortcode), PhoneNumber:phone,
-        CallBackURL:`${base(req)}/api/mpesa-callback`, AccountReference:'ShineCity Test', TransactionDescription:'Setup test' };
+        CallBackURL:`${base(req)}/api/mpesa-callback`, AccountReference:'ShineCityTest', TransactionDescription:'Test' };
       const r = await fetch(`${hb}/mpesa/stkpush/v1/processrequest`,{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify(payload)});
       const j = await r.json();
       if(j.ResponseCode!=='0') return res.status(502).json({error:j.ResponseDescription||j.errorMessage||'STK rejected'});
@@ -78,4 +78,5 @@ export default async function handler(req,res){
   }catch(e){ return res.status(500).json({error:'server error', detail:String(e.message||e)}); }
   finally{ if(c) await c.end().catch(()=>{}); }
 }
+
 
