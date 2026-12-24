@@ -1,4 +1,4 @@
-import { conn, cors, authPass, session, vaultOf, normPhone, eatTs, base } from '../lib/db.js';
+﻿import { conn, cors, authPass, session, vaultOf, normPhone, eatTs, base } from '../lib/db.js';
 
 async function creds(c, req, b){
   const s = await session(c, req);
@@ -17,7 +17,7 @@ async function token(m){
   const hb = m.env==='production' ? 'https://api.safaricom.co.ke' : 'https://sandbox.safaricom.co.ke';
   const r = await fetch(`${hb}/oauth/v1/generate?grant_type=client_credentials`,{headers:{Authorization:'Basic '+Buffer.from(`${m.consumerKey}:${m.consumerSecret}`).toString('base64')}});
   const j = await r.json();
-  if(!j.access_token) throw new Error('Daraja OAuth failed — check Consumer Key/Secret and environment');
+  if(!j.access_token) throw new Error('Daraja OAuth failed â€” check Consumer Key/Secret and environment');
   return cache[key] = { t:j.access_token, hb, exp:Date.now()+(Number(j.expires_in||3599)-60)*1000 };
 }
 const RESULT = {'0':'success','1032':'cancelled','1037':'timeout','1':'failed','2001':'failed','17':'failed'};
@@ -38,7 +38,7 @@ export default async function handler(req,res){
   try{
     c = await conn();
     const cr = await creds(c, req, b);
-    if(!cr) return res.status(400).json({error:'No M-Pesa credentials — open Settings → Payments & SMS Setup and paste your Till keys'});
+    if(!cr) return res.status(400).json({error:'No M-Pesa credentials â€” open Settings â†’ Payments & SMS Setup and paste your Till keys'});
     const { ws, m } = cr;
     if(b.action==='initiate'){
       const phone = normPhone(b.phone), amount = Math.round(+b.amount||0);
