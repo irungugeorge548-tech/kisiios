@@ -511,7 +511,7 @@ function vSettings(){const s=S.sync,pb=S.publicBooking,link=bookingLink();
   <p class="muted small">Tokens: {name} {service} {date} {time} {address} {total} {deposit} {balance} {biz} {phone} {tiktok}</p>
   <label>Confirmation<textarea id="t-confirm" rows="2">${esc(S.templates.confirm)}</textarea></label><br>
   <label>Balance reminder<textarea id="t-balance" rows="2">${esc(S.templates.balance)}</textarea></label><br>
-  <label>Review request<textarea id="t-review" rows="2">${esc(S.templates.review)}</textarea></label><br>
+  <label>Review request<textarea id="t-review" rows="2">${esc(S.templates.review)}</textarea><label>In-progress message<textarea id="t-inprogress" rows="2"></textarea></label><label>Ready message<textarea id="t-ready" rows="2"></textarea></label><label>Paid message<textarea id="t-paid" rows="2"></textarea></label><label>In-progress message<textarea id="t-inprogress" rows="2"></textarea></label><label>Ready message<textarea id="t-ready" rows="2"></textarea></label><label>Paid message<textarea id="t-paid" rows="2"></textarea></label></label><br>
   <button class="btn primary" data-action="save-tpl">Save templates</button></div>`;}
 function openDrawer(id){drawerId=id;renderDrawer();$('#drawerWrap').classList.remove('hidden');document.body.style.overflow='hidden';}
 function closeDrawer(){drawerId=null;$('#drawerWrap').classList.add('hidden');document.body.style.overflow='';}
@@ -962,7 +962,8 @@ function showGate(){$('#gate').classList.remove('hidden');$('#shell').classList.
 async function staffPatch(jobId,patch){
  if(SES.offline||!SES.token){const j=STAFF.jobs.find(x=>x.id===jobId);if(!j)return;
   if(patch.checks)j.checks=patch.checks;if(typeof patch.consent==='boolean')j.consent=patch.consent;
-  if(patch.status){if(patch.status==='Done'&&STAFF.policies.requireDoneApproval){j.pendingDone=true;}else{j.status=patch.status;j.pendingDone=false;}}
+  if(patch.status){if(patch.status==='Done'&&STAFF.policies.requireDoneApproval){j.pendingDone=true;}else{j.status=patch.status;j.pendingDone=false;}
+if(S.integrations.autoSms&&S.integrations.sms){const tplMap={Quote:'confirm','In Progress':'inprogress',Done:'ready',Cancelled:'review'};const tpl=tplMap[patch.status];if(tpl&&S.templates[tpl]){const client=S.clients.find(x=>x.id===j.clientId);if(client)sendSms(client.phone,fillTpl(S.templates[tpl],j)).then(()=>toast(patch.status+' SMS sent','ok')).catch(()=>{});}}}
   if(patch.photo){j.photos=j.photos||[];j.photos.push({id:uid(),kind:patch.photo.kind,dataUrl:patch.photo.dataUrl});}
   store.set('sc.staff',JSON.stringify(STAFF));renderDrawer();render();toast('Saved on device — will sync when online','ok');return;}
  try{const r=await fetch(apiBase()+'/api/auth',{method:'POST',headers:authH(),body:JSON.stringify({action:'updateJob',jobId,patch})});
@@ -1130,7 +1131,7 @@ document.addEventListener('click',e=>{
   const i=S.stock.find(x=>x.id===id);i.qty=Math.max(0,r2(i.qty+ +el.dataset.d));save();render();},
  'del-item':()=>{const i=S.stock.findIndex(x=>x.id===id),[x]=S.stock.splice(i,1);save();render();undo('Item deleted',()=>{S.stock.push(x);save();render();});},
  'save-biz':()=>{S.biz={...S.biz,name:$('#b-name').value.trim()||S.biz.name,phone:$('#b-phone').value,till:$('#b-till').value,currency:$('#b-currency').value||'KES',tiktok:$('#b-tiktok').value};save();render();toast('Profile saved','ok');},
- 'save-tpl':()=>{S.templates={confirm:$('#t-confirm').value,balance:$('#t-balance').value,review:$('#t-review').value};save();toast('Templates saved','ok');},
+ 'save-tpl':()=>{S.templates={confirm:$('#t-confirm').value,balance:$('#t-balance').value,review:$('#t-review').value,inprogress:'',ready:'',paid:'',inprogress:$('#t-inprogress').value,ready:$('#t-ready').value,paid:$('#t-paid').value};save();toast('Templates saved','ok');},
  'save-integrations':()=>{S.integrations={sms:$('#i-sms').checked,mpesa:$('#i-mpesa').checked,autoSms:$('#i-autosms').checked};save();render();toast('Switches saved','ok');},
  'save-public':()=>{S.publicBooking={enabled:$('#pb-on').checked,headline:$('#pb-head').value,hours:$('#pb-hours').value,minNoticeDays:+$('#pb-notice').value||0};save();render();toast('Booking page saved','ok');},
  'copy-link':()=>{navigator.clipboard?.writeText(bookingLink()).then(()=>toast('Link copied','ok')).catch(()=>toast(bookingLink(),'ok'));},
