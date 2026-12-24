@@ -4,3 +4,6 @@
 *.log
 .DS_Store
 system design.txt
+
+mpesa-test.ps1
+kisiios-keys.txt

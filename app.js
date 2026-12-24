@@ -449,9 +449,9 @@ function vSettings(){const s=S.sync,pb=S.publicBooking,link=bookingLink();
  <div class="card good"><div class="card-head"><h3>${icon('key',16)} Payments & SMS setup — paste her credentials here</h3><span class="tag" id="setupState">Loading…</span></div>
   <p class="muted small">Everything is stored <b>encrypted on your server</b> and only unlocked with your workspace passphrase. Fields show masked values after saving — paste a new value to replace it, leave blank to keep it.</p>
   <div class="steps">
-   <div class="step"><div><b>M-Pesa Till or Paybill.</b> She must have a Lipa na M-Pesa Till (Buy Goods) or Paybill — a personal number cannot receive STK. Till is free from Safaricom.</div></div>
-   <div class="step"><div><b>Daraja app.</b> developer.safaricom.co.ke → create app → copy <b>Consumer Key</b> and <b>Consumer Secret</b>. Sandbox works instantly; for real money press <b>Go Live</b> with her Till/Paybill and Safaricom sends the <b>Passkey</b>.</div></div>
-   <div class="step"><div><b>Paste below.</b> Shortcode = the Paybill, or the head-office number for a Till. If she uses a Till, put the Till number in the Till field too.</div></div>
+   <div class="step"><div><b>M-Pesa Till or Paybill.</b> You need a Lipa na M-Pesa Till (Buy Goods) or Paybill to receive payments — a personal number cannot receive STK. A Till is free from Safaricom.</div></div>
+   <div class="step"><div><b>Daraja app.</b> developer.safaricom.co.ke → create app → copy <b>Consumer Key</b> and <b>Consumer Secret</b>. Sandbox is for testing only; for real payments press <b>Go Live</b> with your Till/Paybill and Safaricom sends the <b>Passkey</b>.</div></div>
+   <div class="step"><div><b>Paste below.</b> Shortcode = your Paybill, or the head-office number for a Till. If you use a Till, put the Till number in the Till field too.</div></div>
    <div class="step"><div><b>Africa's Talking.</b> africastalking.com → Settings → API key. Username <span class="code">sandbox</span> for free tests. SMS ≈ KES 0.80 each. Sender ID optional.</div></div>
   </div>
   <h4>M-Pesa (Daraja)</h4>
@@ -491,7 +491,7 @@ function vSettings(){const s=S.sync,pb=S.publicBooking,link=bookingLink();
    <div class="qrbox" id="qrBox"></div>
    <button class="btn small ghost" data-action="download-qr" style="margin-top:8px">${icon('download',13)} Download QR</button></div></div>
  <div class="two"><div class="card"><h3>${icon('cloud',16)} Cloud sync & team login</h3>
-  <p class="muted small">Required for staff logins, online requests and credentials. Deploy this repo to Vercel with the TiDB variables, then paste the API URL.</p>
+  <p class="muted small">Required for staff logins, online requests and credentials. Connect this device to your secure cloud workspace so your team, requests and bookings stay in sync.</p>
   <div class="grid"><label>API URL<input id="sy-url" placeholder="https://your-app.vercel.app/api/sync" value="${esc(s.url)}"></label>
    <label>Workspace ID<input id="sy-id" value="${esc(s.id)}"></label><label>Workspace passphrase<input id="sy-pass" type="password" value="${esc(s.pass)}"></label></div>
   <div class="toolbar"><label class="inline"><input type="checkbox" id="sy-on" ${s.enabled?'checked':''} style="width:auto"> Enable</label>
@@ -1211,3 +1211,5 @@ window.addEventListener('error',ev=>bootError(ev.message||'script error'));
  }catch(err){bootError(err.message||String(err));showGateSafe();}
 })();
 function showGateSafe(){try{$('#gate').classList.remove('hidden');$('#shell').classList.add('hidden');}catch(e){}}
+/* auto-add SMS button beside every Call button */
+(function(){var mo=new MutationObserver(function(){document.querySelectorAll('a[href^="tel:"]').forEach(function(a){if(a.dataset.sms)return;var n=a.href.slice(4);var s=document.createElement('a');s.className='btn tiny';s.href='sms:'+n;s.textContent='SMS';s.dataset.sms='1';a.insertAdjacentElement('afterend',s);});});mo.observe(document.documentElement,{childList:true,subtree:true});})();

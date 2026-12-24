@@ -30,7 +30,7 @@ export default async function handler(req,res){
     if(b.action==='save'){
       const pick=(src,keys)=>{const o={};keys.forEach(k=>{if(src[k]!==undefined&&String(src[k]).trim()!=='')o[k]=String(src[k]).trim();});return o;};
       const next={mpesa:{...(cur.mpesa||{}),...pick(b.mpesa||{},['env','consumerKey','consumerSecret','shortcode','passkey','till'])},sms:{...(cur.sms||{}),...pick(b.sms||{},['username','apiKey','senderId'])},updated:Date.now()};
-      await c.execute('INSERT INTO vault(workspace,blob,updated) VALUES(?,?,?) ON DUPLICATE KEY UPDATE blob=VALUES(blob),updated=VALUES(updated)',[s.workspace,JSON.stringify((await import('../lib/db.js')).enc(next,pass)),Date.now()]);
+      await c.execute('INSERT INTO vault(workspace,payload,updated) VALUES(?,?,?) ON DUPLICATE KEY UPDATE payload=VALUES(payload),updated=VALUES(updated)',[s.workspace,JSON.stringify((await import('../lib/db.js')).enc(next,pass)),Date.now()]);
       return res.status(200).json({ok:true});
     }
     if(b.action==='test-sms'){
