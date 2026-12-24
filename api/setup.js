@@ -54,7 +54,7 @@ export default async function handler(req,res){
       const j = await r.json().catch(()=>({}));
       const rec = j?.SMSMessageData?.Recipients?.[0];
       const ok = rec && (rec.statusCode===101||rec.statusCode===100||rec.status==='Success');
-      await c.execute('INSERT INTO sms_log(workspace,recipient,message,status,cost,created) VALUES(?,?,?,?,?,?)',[s.workspace,to,'SETUP TEST',rec?.status||'error',rec?.cost||'',Date.now()]);
+      await c.execute('INSERT INTO sms_log(workspace,recipient,message,status,cost,created) VALUES(?,?,?,?,?,?)',[s.workspace,to,'Test',rec?.status||'error',rec?.cost||'',Date.now()]);
       return ok ? res.status(200).json({ok:true, detail:`${rec.status} Â· ${rec.cost||''}`}) : res.status(502).json({error:rec?.status||j?.SMSMessageData?.Message||'Gateway rejected'});
     }
     if(b.action==='test-mpesa'){
@@ -78,5 +78,6 @@ export default async function handler(req,res){
   }catch(e){ return res.status(500).json({error:'server error', detail:String(e.message||e)}); }
   finally{ if(c) await c.end().catch(()=>{}); }
 }
+
 
 
